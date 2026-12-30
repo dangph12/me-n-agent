@@ -1,0 +1,15 @@
+- LUÔN chạy `pnpm format:check`, `pnpm lint` và `pnpm build` trước khi kết thúc thay đổi
+- KHÔNG BAO GIỜ sửa `src/routeTree.gen.ts`; file này do TanStack Router tự sinh khi chạy `vite dev` hoặc `vite build`
+- KHÔNG BAO GIỜ mặc định cảnh báo lint hoặc lỗi build là lỗi có sẵn từ trước
+- ƯU TIÊN early return / guard clause để không lồng logic quá 3 tầng (`max-depth: 3`), và tách subcomponent hoặc hook trước khi file `.tsx` vượt quá 250 dòng (`max-lines: 250`)
+- LUÔN tổ chức code nghiệp vụ theo từng module trong `src/feature/<ten-feature>/` và chỉ import từ bên ngoài qua `index.ts` (được ép cứng bởi `no-restricted-imports`); các trang con của dashboard đặt dưới `src/routes/_dashboard/` để tự kế thừa `DashboardShell`, còn kiểu dữ liệu dùng chung đặt ở `src/types/`
+- KHÔNG BAO GIỜ thêm `React.memo`, `useMemo`, `useCallback` thủ công trừ khi có số liệu đo đạc chứng minh cần thiết; React Compiler đã được bật
+- ƯU TIÊN import icon trực tiếp từ `@tabler/icons-react`, tránh thêm thư viện nặng khi TypeScript/CSS thuần đã đủ gọn, và tránh viết tắt tên biến khi có tên đầy đủ rõ nghĩa hơn
+- LUÔN viết toàn bộ nội dung hiển thị cho người dùng bằng tiếng Việt
+- LUÔN giữ bảng màu monotone xám kiểu Apple (`appleGray` trong `src/theme.ts`), màu xanh lá (`--success` / `green`) cho thành công, đỏ (`--destructive` / `red`) cho lỗi, và giao diện phẳng dùng viền `1px` — KHÔNG BAO GIỜ thêm `box-shadow` hay shadow màu
+- ƯU TIÊN dùng biến CSS chuẩn shadcn trong `src/index.css` thay vì hardcode hex và tách CSS riêng của từng feature sang CSS Modules (`*.module.css`, chỉ giữ tokens/reset trong `src/index.css`); KHÔNG dùng Tailwind, Sass, hay `light-dark()` trong `:root` (`postcss-preset-mantine` sẽ làm hỏng), hãy ghi đè dark mode dưới `:root[data-mantine-color-scheme="dark"]`
+- LUÔN dùng `gap` thay vì `gutter` trên `<Grid>` của Mantine v9, đảm bảo độ tương phản chữ tối thiểu 4.5:1 và nhãn chức năng tối thiểu 11px
+- Khi thiết kế, review, audit hoặc trau chuốt giao diện, đọc và làm theo skill `impeccable` tại `../.agents/skills/impeccable/SKILL.md` (hoặc `../.claude/skills/impeccable/SKILL.md`)
+- KHÔNG BAO GIỜ đưa nhãn roadmap/phase (như `phase 2`) vào tên biến, tên file, comment hay docstring
+- KHÔNG đưa lịch sử hội thoại, prompt hay các vòng sửa vào comment code hoặc mô tả PR; hãy viết cho người đọc chưa từng xem cuộc trò chuyện này
+- LUÔN đọc lại mọi comment vừa thêm/sửa trong file hoàn chỉnh mà không nhìn diff — xoá hoặc viết lại những câu chỉ hiểu được khi biết vừa thay đổi gì; khi comment nêu nguyên nhân hoặc ràng buộc, hãy giải thích code xử lý thế nào và tránh các câu chung chung như "giữ nguyên hành vi cũ"

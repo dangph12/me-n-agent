@@ -1,5 +1,0 @@
-.invalid,
-:global([data-mantine-color-scheme='light']) .invalid,
-:global([data-mantine-color-scheme='dark']) .invalid {
-  border-color: var(--mantine-color-error);
-}

@@ -1,0 +1,29 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: frontend-format
+      root: frontend/
+      glob: "**/*.{ts,tsx,js,jsx,css,json,md}"
+      exclude:
+        - "src/routeTree.gen.ts"
+        - "dist/**"
+      run: pnpm exec oxfmt --check {staged_files}
+
+    - name: frontend-lint
+      root: frontend/
+      glob: "**/*.{ts,tsx,js,jsx}"
+      exclude:
+        - "src/routeTree.gen.ts"
+        - "dist/**"
+      run: pnpm exec oxlint {staged_files}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: frontend-typecheck
+      root: frontend/
+      run: pnpm exec tsc -b
+
+    - name: frontend-lint-type-aware
+      root: frontend/
+      run: pnpm lint
