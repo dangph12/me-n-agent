@@ -1,0 +1,48 @@
+{
+  "name": "me-n-agent",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mantine/carousel": "^9.9.2",
+    "@mantine/charts": "^9.9.2",
+    "@mantine/core": "^9.9.2",
+    "@mantine/dates": "^9.9.2",
+    "@mantine/dropzone": "^9.9.2",
+    "@mantine/form": "^9.9.2",
+    "@mantine/hooks": "^9.9.2",
+    "@mantine/modals": "^9.9.2",
+    "@mantine/tiptap": "^9.9.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tiptap/extension-link": "^3.35.3",
+    "@tiptap/extensions": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "dayjs": "^1.11.23",
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "postcss": "^8.5.35",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
