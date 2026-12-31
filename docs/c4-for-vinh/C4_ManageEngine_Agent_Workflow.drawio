@@ -1,0 +1,701 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Antigravity" modified="2026-12-31T05:06:00.000Z" agent="Antigravity-C4-v2-Hardened" version="24.7.0" type="device">
+  <diagram id="c4_v2_all_in_one" name="C4 v2 All-in-One (L1-L4 Hardened)">
+    <mxGraphModel dx="1560" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="7065" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="poster_hdr" value="&lt;div style='font-size:20px;font-weight:800;'&gt;KIẾN TRÚC C4 (v2 · HARDENED ENTERPRISE) — MANAGEENGINE &amp;amp; AGENT WORKFLOW (VSF)&lt;/div&gt;&lt;div style='font-size:12px;color:#CBD5E1;margin-top:4px;'&gt;100% ánh xạ 11 phân hệ XMind · Bổ sung Anti-Loop Sync, Step-up MFA, Private LLM, Secret Vault, Object Storage TTL, Feedback Loop &amp;amp; C3-C / C3-D&lt;/div&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#0B2545;strokeColor=#071A33;strokeWidth=2;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=24;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="1500" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_0" value="Person" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_1" value="Core System" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="198" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_2" value="Web / Realtime" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#2B82C9;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="366" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_3" value="Service / Engine" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="534" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_4" value="AI &amp; Knowledge" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#6C5CE7;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="702" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_5" value="Worker / Feedback" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#00897B;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="870" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_6" value="Security / Vault / PII" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1038" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_7" value="DB / Blob / Queue" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1206" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_8" value="External" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1374" y="135" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_sec" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="190" width="1500" height="925" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_ban" value="&lt;div style='font-size:15px;font-weight:800;color:#0B2545;'&gt;LEVEL 1 — SYSTEM CONTEXT DIAGRAM (v2 · Enterprise Hardened)&lt;/div&gt;&lt;div style='font-size:11px;color:#475569;margin-top:2px;'&gt;ManageEngine &amp;amp; Agent Workflow Platform trong hệ sinh thái VSF (4 nhóm người dùng, Private AI Zone &amp;amp; Step-up MFA)&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="30" y="190" width="1500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_P1" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Người yêu cầu&lt;/div&gt;&lt;div style='font-size:10px;color:#CFE4FA;margin-top:2px;'&gt;[Person: CBNV / Đại lý]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Chat trợ lý L0, tạo yêu cầu tự nhiên, Step-up MFA cho tác vụ L1&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="155" y="285" width="270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_P2" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Kỹ thuật viên&lt;/div&gt;&lt;div style='font-size:10px;color:#CFE4FA;margin-top:2px;'&gt;[Person: L1 / L2 / L3]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Xử lý Ticket, dùng Copilot, Tasks/Kanban, Lịch trực &amp;amp; Feedback AI&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="475" y="285" width="270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_P3" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Người phê duyệt&lt;/div&gt;&lt;div style='font-size:10px;color:#CFE4FA;margin-top:2px;'&gt;[Person: Quản lý / CAB]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Duyệt 1-click yêu cầu L1 (Signed Token) &amp;amp; duyệt Change CAB&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="795" y="285" width="270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_P4" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Quản trị &amp;amp; Lãnh đạo P&amp;amp;L&lt;/div&gt;&lt;div style='font-size:10px;color:#CFE4FA;margin-top:2px;'&gt;[Person: Admin / Manager]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Thiết kế luồng AI Agent, RBAC 13 P&amp;amp;L, hỏi báo cáo AI &amp;amp; Audit&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="285" width="270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_SYS" value="&lt;div style='font-size:13px;font-weight:700;'&gt;ManageEngine &amp;amp; Agent Workflow Platform&lt;/div&gt;&lt;div style='font-size:10px;color:#DCEEFF;margin-top:2px;'&gt;[Software System: VSF Private Cloud / VNet]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Cổng tự phục vụ 13 P&amp;amp;L, Đồng bộ 2 chiều ManageEngine (Anti-Loop), Workflow Studio, Copilot L2/L3, RAG L0, Change CAB, SLA &amp;amp; BI&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="475" y="490" width="610" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_E_ME" value="&lt;div style='font-size:13px;font-weight:700;'&gt;ManageEngine ServiceDesk Plus&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[System of Record: ITSM Cloud]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Requests, Changes, Solutions Published, SLA, Worklog (2-way + Anti-Loop)&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="135" y="740" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_E_DMS" value="&lt;div style='font-size:13px;font-weight:700;'&gt;NewDMS Dealer Portal&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External: Hệ thống Đại lý]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Webhook sự cố (verified signature); tra cứu NDP, VIN, LSC, WC (Read-only)&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="465" y="740" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_E_JIRA" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Jira&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External: Issue &amp;amp; CAB]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Đồng bộ 2 chiều Associated Jira Issues &amp;amp; trạng thái duyệt CAB&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="795" y="740" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_E_SAP" value="&lt;div style='font-size:13px;font-weight:700;'&gt;SAP / SAP AMS&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External: ERP · Read-only]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Tra cứu chứng từ, mã lỗi &amp;amp; trạng thái vận hành (Service Account Read-only)&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="740" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_E_ID" value="&lt;div style='font-size:13px;font-weight:700;'&gt;AD &amp;amp; Entra ID / Microsoft 365&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External: SSO/MFA &amp;amp; L1 Write]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;SSO + Step-up MFA; Reset AD, OneDrive, Mail, Quota, License (có Approval Token)&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="135" y="930" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_E_HR" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Hệ thống Nhân sự (HR)&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External: HRM]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;HR Support, cập nhật ngày làm việc cuối sau phê duyệt&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="465" y="930" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_E_MSG" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Email / MS Teams / SMS&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External: Kênh giao tiếp]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Tiếp nhận yêu cầu, gửi Teams Adaptive Card duyệt 1-click &amp;amp; cảnh báo SLA&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="795" y="930" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_E_LLM" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Private LLM &amp;amp; OCR Gateway&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Private VNet / On-Prem AI Zone]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Azure OpenAI VNet / On-Prem · Chỉ nhận payload đã che PII &amp;amp; chặn OTP&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="930" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e0" value="Chat L0 / Step-up MFA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_P1" target="c1_SYS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e1" value="Ticket / Copilot / Feedback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_P2" target="c1_SYS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e2" value="Duyệt L1 / CAB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_P3" target="c1_SYS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e3" value="Workflow / RBAC / BI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_P4" target="c1_SYS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e4" value="2-way Sync + Anti-Loop" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_SYS" target="c1_E_ME">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e5" value="Webhook &amp; Read-only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_SYS" target="c1_E_DMS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e6" value="Issue &amp; CAB 2 chiều" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_SYS" target="c1_E_JIRA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e7" value="Read-only Lookup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_SYS" target="c1_E_SAP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e8" value="SSO/MFA &amp; Approved L1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_SYS" target="c1_E_ID">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e9" value="Approved HR Action" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_SYS" target="c1_E_HR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e10" value="Email / Teams / SMS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_SYS" target="c1_E_MSG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_e11" value="Private HTTPS (Masked PII)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1_SYS" target="c1_E_LLM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_sec" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1155" width="1500" height="1135" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_ban" value="&lt;div style='font-size:15px;font-weight:800;color:#0B2545;'&gt;LEVEL 2 — CONTAINER DIAGRAM (v2 · 15 Containers + Security &amp;amp; Storage Plane)&lt;/div&gt;&lt;div style='font-size:11px;color:#475569;margin-top:2px;'&gt;Bổ sung Realtime Notification Hub, Object Storage (Auto-TTL OCR), Secret Vault &amp;amp; KMS, Anti-Loop Sync &amp;amp; Human Feedback Loop&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1155" width="1500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_B_PLAT" value="System Boundary: ManageEngine &amp; Agent Workflow Platform (VSF Private Cloud / VNet)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1355" width="1440" height="725" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_U_ALL" value="&lt;div style='font-size:13px;font-weight:700;'&gt;4 Nhóm Người dùng (Requester · Technician · Approver/CAB · Admin/P&amp;amp;L)&lt;/div&gt;&lt;div style='font-size:10px;color:#CFE4FA;margin-top:2px;'&gt;[Web Browser / MS Teams · HTTPS + WSS]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Entra ID SSO + Step-up MFA cho tác vụ nhạy cảm&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1240" width="600" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_WEB" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Web Portal &amp;amp; Workflow Studio&lt;/div&gt;&lt;div style='font-size:10px;color:#E0F2FE;margin-top:2px;'&gt;[React / Next.js SPA]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Portal L0/L1, Ticket Kanban/Copilot, Change Calendar, Workflow Canvas, Dashboard BI &amp;amp; Admin&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#2B82C9;strokeColor=#1C5B8E;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1400" width="500" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_GW" value="&lt;div style='font-size:13px;font-weight:700;'&gt;API Gateway &amp;amp; Auth Proxy&lt;/div&gt;&lt;div style='font-size:10px;color:#E8F4FF;margin-top:2px;'&gt;[Kong / NGINX · OIDC + Step-up MFA]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;SSO Entra ID, RBAC 13 P&amp;amp;L, Rate Limit, Request Correlation ID &amp;amp; Audit&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="625" y="1400" width="450" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_NOTIF" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Realtime Notification Hub&lt;/div&gt;&lt;div style='font-size:10px;color:#E0F2FE;margin-top:2px;'&gt;[WebSocket / SSE Server]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Chuông thông báo realtime, bộ lọc Do Not Disturb, đẩy Daily Briefing &amp;amp; Approval&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#2B82C9;strokeColor=#1C5B8E;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="1400" width="360" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_ITSM" value="&lt;div style='font-size:13px;font-weight:700;'&gt;ITSM Core, Sync &amp;amp; Governance&lt;/div&gt;&lt;div style='font-size:10px;color:#E8F4FF;margin-top:2px;'&gt;[Backend Service]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;ManageEngine 2-way Sync (Anti-Loop), Dynamic Form 13 P&amp;amp;L, Ticket/Tasks, Change/CAB, Step-up Gate&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1555" width="330" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_WF" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Agent Workflow Engine&lt;/div&gt;&lt;div style='font-size:10px;color:#E8F4FF;margin-top:2px;'&gt;[Durable Orchestrator]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;DAG Compiler, Triggers, Retry, Approval Token Gate, Sandbox Dry-Run, Run History&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="445" y="1555" width="330" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_AI" value="&lt;div style='font-size:13px;font-weight:700;'&gt;AI &amp;amp; Knowledge Service&lt;/div&gt;&lt;div style='font-size:10px;color:#EDE9FE;margin-top:2px;'&gt;[Python / FastAPI]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;PII Redactor, OCR, Auto-Triage, Copilot, RAG L0, Auto-KB, NL BI &amp;amp; Human Feedback Loop&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#6C5CE7;strokeColor=#4834D4;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1555" width="330" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_SLA" value="&lt;div style='font-size:13px;font-weight:700;'&gt;SLA Watchdog &amp;amp; Scheduler&lt;/div&gt;&lt;div style='font-size:10px;color:#CCFBF1;margin-top:2px;'&gt;[Worker Service]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Due By realtime, Mark Unavailability -&amp;gt; Reassign, nhắc 3rd Party, Time Elapsed, Briefing&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#00897B;strokeColor=#005B4F;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1155" y="1555" width="315" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_MQ" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Event Bus &amp;amp; Task Queue&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[Kafka / RabbitMQ]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Webhooks, Sync Events, Async Workflow Jobs, SLA Events, Feedback Stream, Retry Topics &amp;amp; DLQ&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1725" width="630" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_CONN" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Connector &amp;amp; L1 Execution Hub&lt;/div&gt;&lt;div style='font-size:10px;color:#CCFBF1;margin-top:2px;'&gt;[Integration Workers · Circuit Breaker + Rate Limiter]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;ManageEngine (Origin-Tag), NewDMS, Jira, SAP (Read-only), AD/M365/HR (Write có Approval Token), Email/Teams/SMS&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#00897B;strokeColor=#005B4F;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="760" y="1725" width="710" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_PG" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Operational DB&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[PostgreSQL]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Workflows, Sync Watermarks, Approvals, Feedback, Immutable Audit&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1885" width="225" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_VEC" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Vector DB&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[pgvector / Qdrant]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Solutions (20+ Topics / 17 NewDMS) &amp;amp; Previous Requests&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="325" y="1885" width="220" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_OLAP" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Analytics Store&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[ClickHouse / Replica]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;26+ nhóm báo cáo P&amp;amp;L, Drill-Down, Anomaly &amp;amp; AI Metrics&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1885" width="220" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_REDIS" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Cache &amp;amp; Lock&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[Redis]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Sessions, Scheduler, Anti-Loop &amp;amp; Idempotency Keys&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="795" y="1885" width="215" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_OBJ" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Object Storage&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[MinIO / Azure Blob]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Ảnh OCR (Auto-TTL tự xóa), Attachments &amp;amp; Export Excel/PDF&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="1885" width="215" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_VAULT" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Secret Vault &amp;amp; KMS&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Vault / Key Vault]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;API Keys, Service Accounts (Read/Write), AES-256 Rotation&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="1885" width="220" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_EXT_ITSM" value="&lt;div style='font-size:13px;font-weight:700;'&gt;ManageEngine · NewDMS · Jira · SAP&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External: ITSM &amp;amp; Enterprise Systems]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;2-way Ticket/CAB Sync, tra cứu VIN/NDP/LSC/WC, SAP Read-only&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="2130" width="430" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_EXT_L1" value="&lt;div style='font-size:13px;font-weight:700;'&gt;AD · Entra ID / M365 · HR · Email / Teams&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External: Identity, Approved L1 &amp;amp; Channels]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;SSO/MFA, thực thi L1 sau Approval Token, Adaptive Cards &amp;amp; Email&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="565" y="2130" width="430" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_EXT_LLM" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Private LLM &amp;amp; OCR Gateway&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Private VNet / On-Prem AI Zone]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Chỉ nhận dữ liệu đã che PII, không lưu trữ prompt khách hàng&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="2130" width="430" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e0" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_U_ALL" target="c2_WEB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e1" value="WSS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_U_ALL" target="c2_NOTIF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e2" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_WEB" target="c2_GW">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e3" value="API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_GW" target="c2_ITSM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e4" value="Studio / Run" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_GW" target="c2_WF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e5" value="Search / L0 / BI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_GW" target="c2_AI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e6" value="Sync / State" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_ITSM" target="c2_PG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e7" value="Events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_ITSM" target="c2_MQ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e8" value="AI Nodes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_WF" target="c2_AI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e9" value="Actions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_WF" target="c2_CONN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e10" value="Jobs / Retry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_WF" target="c2_MQ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e11" value="RAG" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_AI" target="c2_VEC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e12" value="BI / Metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_AI" target="c2_OLAP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e13" value="OCR TTL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_AI" target="c2_OBJ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e14" value="Masked PII" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_AI" target="c2_EXT_LLM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e15" value="Scheduler" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_SLA" target="c2_REDIS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e16" value="Alerts / Briefing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_SLA" target="c2_NOTIF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e17" value="Async Tasks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_MQ" target="c2_CONN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e18" value="Dynamic Creds" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_CONN" target="c2_VAULT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e19" value="API / Webhook" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_CONN" target="c2_EXT_ITSM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_e20" value="Approved Write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2_CONN" target="c2_EXT_L1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_sec" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2330" width="1500" height="875" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_ban" value="&lt;div style='font-size:15px;font-weight:800;color:#0B2545;'&gt;LEVEL 3A — COMPONENT DIAGRAM: AGENT WORKFLOW ENGINE&lt;/div&gt;&lt;div style='font-size:11px;color:#475569;margin-top:2px;'&gt;Ánh xạ phân hệ &amp;#x27;Thiết kế luồng AI Agent&amp;#x27; (DAG Canvas, Triggers, Durable Runtime, Signed Approval Gate, Sandbox &amp;amp; Rerun)&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2330" width="1500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_B_WF" value="Container Boundary: Agent Workflow Engine" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="380" y="2420" width="800" height="740" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_IN_STUDIO" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Workflow Studio UI&lt;/div&gt;&lt;div style='font-size:10px;color:#E0F2FE;margin-top:2px;'&gt;[Container: Web SPA]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Canvas kéo thả, cấu hình node, Test Run, Publish &amp;amp; Run History&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#2B82C9;strokeColor=#1C5B8E;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="2475" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_IN_MQ" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Event Bus &amp;amp; Cron&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[Container: Kafka / Queue]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Ticket mới, đổi status, Email/Teams, Webhook NewDMS, SLA Event&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="2690" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_IN_APPR" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Approval Center / Teams&lt;/div&gt;&lt;div style='font-size:10px;color:#E8F4FF;margin-top:2px;'&gt;[Container: ITSM Core]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Phản hồi duyệt / từ chối 1-click từ Quản lý hoặc CAB&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="2905" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_C_COMP" value="&lt;div style='font-size:13px;font-weight:700;'&gt;DAG Compiler &amp;amp; Version Manager&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Validate Canvas, If/Else/Switch, Versioning, Publish &amp;amp; Rollback&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="2475" width="340" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_C_SAND" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Sandbox &amp;amp; Test-Run Simulator&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Chạy mô phỏng Dry-run trên ticket mẫu, xem I/O từng node, không ghi thật&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="800" y="2475" width="340" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_C_TRIG" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Trigger Listener&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Khớp luật theo P&amp;amp;L, trạng thái, webhook, SLA &amp;amp; Idempotency Key&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="2650" width="215" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_C_EXEC" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Durable Execution Runtime&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component: Core]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Chạy tuần tự/song song, Loop, Retry, Timeout &amp;amp; Error Handler&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="665" y="2650" width="235" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_C_DISP" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Action Dispatcher&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Ticket, Merge, Task, Jira, Change, L1 API (kèm Token) &amp;amp; Notify&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="930" y="2650" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_C_APPR" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Approval Gate Manager&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component: HITL + Signed Token]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Duyệt 1/đa cấp, auto-approve chuẩn, sinh Signed Token (TTL ngắn), Escalate&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="2845" width="340" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_C_HIST" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Run History &amp;amp; Rerun Manager&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Lưu vết từng quyết định AI, I/O đã che PII &amp;amp; hỗ trợ Rerun từ node lỗi&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="800" y="2845" width="340" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_C_GUARD" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Execution Policy &amp;amp; Safety Guard&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Component: Cross-Cutting Guardrail]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Ép chế độ Copilot vs Auto theo P&amp;amp;L · Kiểm tra Confidence Threshold · Giới hạn API Rate &amp;amp; Timeout · Idempotency&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="3015" width="720" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_OUT_AI" value="&lt;div style='font-size:13px;font-weight:700;'&gt;AI &amp;amp; Knowledge Service&lt;/div&gt;&lt;div style='font-size:10px;color:#EDE9FE;margin-top:2px;'&gt;[Container]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Thực thi AI Nodes (OCR, Parse, Triage, Copilot, RAG)&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#6C5CE7;strokeColor=#4834D4;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="2490" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_OUT_CONN" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Connector &amp;amp; L1 Hub&lt;/div&gt;&lt;div style='font-size:10px;color:#CCFBF1;margin-top:2px;'&gt;[Container]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Gọi ManageEngine, Jira, NewDMS, AD, M365, HR, Teams&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#00897B;strokeColor=#005B4F;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="2690" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_OUT_PG" value="&lt;div style='font-size:13px;font-weight:700;'&gt;PostgreSQL &amp;amp; Redis&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[Database / Cache]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Workflow Definitions, Versions, Run Logs, Approvals, Audit&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="2890" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e0" value="Save / Publish" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_IN_STUDIO" target="c3a_C_COMP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e1" value="Test Run" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_IN_STUDIO" target="c3a_C_SAND">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e2" value="Events / Cron" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_IN_MQ" target="c3a_C_TRIG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e3" value="Approve / Reject" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_IN_APPR" target="c3a_C_APPR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e4" value="Start Run" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_TRIG" target="c3a_C_EXEC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e5" value="Dry-run Mode" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_SAND" target="c3a_C_EXEC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e6" value="Pause / Token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_EXEC" target="c3a_C_APPR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e7" value="Run Actions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_EXEC" target="c3a_C_DISP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e8" value="Log Steps" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_EXEC" target="c3a_C_HIST">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e9" value="Enforce Policy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_EXEC" target="c3a_C_GUARD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e10" value="AI &amp; Context" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_EXEC" target="c3a_OUT_AI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e11" value="Execute API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_DISP" target="c3a_OUT_CONN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e12" value="Store DAG" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_COMP" target="c3a_OUT_PG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3a_e13" value="Write Audit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3a_C_HIST" target="c3a_OUT_PG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_sec" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="3245" width="1500" height="890" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_ban" value="&lt;div style='font-size:15px;font-weight:800;color:#0B2545;'&gt;LEVEL 3B — COMPONENT DIAGRAM: AI &amp;amp; KNOWLEDGE SERVICE&lt;/div&gt;&lt;div style='font-size:11px;color:#475569;margin-top:2px;'&gt;PII Guardrail bắt buộc tại biên, OCR (Auto-TTL Blob), Auto-Triage, Copilot, RAG L0, Auto-KB &amp;amp; Human Feedback Loop&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="30" y="3245" width="1500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_B_AI" value="Container Boundary: AI &amp; Knowledge Service" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="370" y="3335" width="810" height="755" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_CALL_WF" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Agent Workflow Engine&lt;/div&gt;&lt;div style='font-size:10px;color:#E8F4FF;margin-top:2px;'&gt;[Container]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Gọi AI Nodes &amp;amp; Context Lookup trong quá trình chạy luồng&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="3455" width="225" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_CALL_WEB" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Web Portal &amp;amp; ITSM Core&lt;/div&gt;&lt;div style='font-size:10px;color:#E0F2FE;margin-top:2px;'&gt;[Container]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Unified Search, Chatbot L0, Copilot màn hình Ticket, Hỏi BI &amp;amp; gửi Feedback&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#2B82C9;strokeColor=#1C5B8E;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="3705" width="225" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_G_PII" value="&lt;div style='font-size:13px;font-weight:700;'&gt;PII Redactor &amp;amp; Guardrail Policy Filter&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Security Boundary: Bắt buộc mọi luồng đi qua]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Che SĐT, CCCD, email/tên khách hàng trước khi gửi LLM · Chặn tuyệt đối mật khẩu &amp;amp; mã OTP · Chống Prompt Injection&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="3385" width="730" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_A_PARSE" value="&lt;div style='font-size:13px;font-weight:700;'&gt;OCR &amp;amp; Entity Extractor&lt;/div&gt;&lt;div style='font-size:10px;color:#3B28A8;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Đọc ảnh từ Blob (gắn cờ xóa TTL); bóc tách VIN, NDP, Đại lý, LSC/WC, mã lỗi&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D4CCFF;strokeColor=#6C5CE7;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="3540" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_A_TRIAGE" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Auto-Triage &amp;amp; Dedup&lt;/div&gt;&lt;div style='font-size:10px;color:#3B28A8;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Chọn đúng 13 P&amp;amp;L Catalog, Category, Priority, Confidence &amp;amp; phát hiện trùng Merge&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D4CCFF;strokeColor=#6C5CE7;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="662" y="3540" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_A_COPILOT" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Ticket &amp;amp; Change Copilot&lt;/div&gt;&lt;div style='font-size:10px;color:#3B28A8;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Tóm tắt Conversations, Suggest Reply, Jira Draft, Change Risk &amp;amp; Rollback Plan&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D4CCFF;strokeColor=#6C5CE7;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="3540" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_A_RAG" value="&lt;div style='font-size:13px;font-weight:700;'&gt;RAG &amp;amp; L0 Deflection Bot&lt;/div&gt;&lt;div style='font-size:10px;color:#3B28A8;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Unified AI Search &amp;amp; Chatbot L0 trả lời có trích dẫn bài Solution chuẩn&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D4CCFF;strokeColor=#6C5CE7;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="3725" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_A_KB" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Auto-KB Harvester&lt;/div&gt;&lt;div style='font-size:10px;color:#3B28A8;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Chuyển ticket đóng thành Solution nháp cho 20+ Topics (17 mục NewDMS)&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D4CCFF;strokeColor=#6C5CE7;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="662" y="3725" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_A_BI" value="&lt;div style='font-size:13px;font-weight:700;'&gt;NL-to-Query &amp;amp; Anomaly&lt;/div&gt;&lt;div style='font-size:10px;color:#3B28A8;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Hỏi đáp báo cáo tiếng Việt &amp;amp; cảnh báo đột biến Đại lý / dòng xe / mã lỗi&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#D4CCFF;strokeColor=#6C5CE7;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="3725" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_A_FB" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Human Feedback Loop · Prompt Registry · AI Evaluation&lt;/div&gt;&lt;div style='font-size:10px;color:#CCFBF1;margin-top:2px;'&gt;[Component: Continuous Improvement]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Thu nhận chỉnh sửa từ Technician (Category/Reply/KB) -&amp;gt; cập nhật Prompt Registry theo P&amp;amp;L, hiệu chỉnh Confidence Threshold &amp;amp; ghi AI Accuracy vào OLAP&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#00897B;strokeColor=#005B4F;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="3915" width="730" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_TGT_LLM" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Private LLM &amp;amp; OCR&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Private VNet / On-Prem]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Suy luận, OCR &amp;amp; Embeddings (chỉ nhận payload đã che PII)&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="3390" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_TGT_OBJ" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Object Storage&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[MinIO / Azure Blob]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Đọc ảnh lỗi OCR &amp;amp; kích hoạt Auto-TTL xóa bản tạm&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="3555" width="235" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_TGT_VEC" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Vector DB&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[pgvector / Qdrant]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Index Solutions (17 mục NewDMS) &amp;amp; Previous Requests&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="3715" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_TGT_OLAP" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Analytics Store&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[ClickHouse / Replica]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;26+ nhóm báo cáo P&amp;amp;L &amp;amp; chỉ số chất lượng AI&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="3880" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e0" value="Workflow AI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_CALL_WF" target="c3b_G_PII">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e1" value="Search / L0 / BI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_CALL_WEB" target="c3b_G_PII">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e2" value="Tech Correction" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_CALL_WEB" target="c3b_A_FB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e3" value="Sanitized" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_G_PII" target="c3b_A_PARSE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e4" value="Sanitized" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_G_PII" target="c3b_A_TRIAGE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e5" value="Sanitized" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_G_PII" target="c3b_A_COPILOT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e6" value="Sanitized" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_G_PII" target="c3b_A_RAG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e7" value="Sanitized" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_G_PII" target="c3b_A_KB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e8" value="Sanitized" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_G_PII" target="c3b_A_BI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e9" value="Read + TTL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_A_PARSE" target="c3b_TGT_OBJ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e10" value="OCR / Extract" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_A_PARSE" target="c3b_TGT_LLM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e11" value="Generate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_A_COPILOT" target="c3b_TGT_LLM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e12" value="Semantic Search" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_A_RAG" target="c3b_TGT_VEC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e13" value="Index Draft" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_A_KB" target="c3b_TGT_VEC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e14" value="Read-only SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_A_BI" target="c3b_TGT_OLAP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3b_e15" value="Eval Metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3b_A_FB" target="c3b_TGT_OLAP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_sec" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="4175" width="1500" height="890" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_ban" value="&lt;div style='font-size:15px;font-weight:800;color:#0B2545;'&gt;LEVEL 3C — COMPONENT DIAGRAM: ITSM CORE, SYNC, CHANGE &amp;amp; SLA&lt;/div&gt;&lt;div style='font-size:11px;color:#475569;margin-top:2px;'&gt;Bám sát 100% nhánh Ticket, Change/CAB, SLA/Scheduler, Quản trị 13 P&amp;amp;L &amp;amp; Step-up MFA L1 — giải quyết triệt để bài toán đồng bộ ManageEngine&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="30" y="4175" width="1500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_B_ITSM" value="Container Boundary: ITSM Core, Sync, Change &amp; SLA" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="370" y="4265" width="810" height="755" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_P_WEB" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Web Portal &amp;amp; API Gateway&lt;/div&gt;&lt;div style='font-size:10px;color:#E0F2FE;margin-top:2px;'&gt;[SPA + SSO / MFA]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Màn hình Ticket Kanban, Change Calendar, Self-Service L1 &amp;amp; Admin 13 P&amp;amp;L&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#2B82C9;strokeColor=#1C5B8E;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="4380" width="225" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_P_WH" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Event Bus (Incoming Sync)&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[Kafka / Webhook]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Sự kiện cập nhật từ ManageEngine, Jira &amp;amp; lịch trực Scheduler&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="4660" width="225" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_S_SYNC" value="&lt;div style='font-size:13px;font-weight:700;'&gt;ManageEngine 2-Way Sync &amp;amp; Anti-Loop Engine&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Critical Consistency Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Field Source-of-Truth Matrix · Chặn Webhook Loop bằng X-Sync-Origin + Redis Key · Polling Reconciliation 5 phút · Optimistic Lock&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="4315" width="730" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_S_TKT" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Ticket &amp;amp; Activities Service&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;List/Thẻ/Kanban, Pick up, Assign, Merge/Duplicate, Tasks/Checklists, Reminders, Followers, Tags, Worklog &amp;amp; Resolution&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="4480" width="350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_S_FORM" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Dynamic Form &amp;amp; 13 P&amp;amp;L Catalog&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Schema biểu mẫu động 13 nhóm P&amp;amp;L, trường bắt buộc, màu dòng Priority &amp;amp; quy trình duyệt cấp tài khoản Technician&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="790" y="4480" width="350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_S_CHG" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Change &amp;amp; CAB Manager&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Mẫu ANBM / JIRA Approved / Emergency, kiểm tra xung đột lịch trên Calendar View, Rollback Checklist &amp;amp; đồng bộ duyệt CAB với Jira&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="4665" width="350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_S_SLA" value="&lt;div style='font-size:13px;font-weight:700;'&gt;SLA, Scheduler &amp;amp; 3rd Party Engine&lt;/div&gt;&lt;div style='font-size:10px;color:#1E3A5F;margin-top:2px;'&gt;[Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Theo dõi Due By realtime, đọc Mark Unavailability gợi ý Reassign, nhắc định kỳ 3rd Party, Time Elapsed, Lý do quá hạn &amp;amp; Daily Briefing&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#3C7FC0;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="790" y="4665" width="350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_S_STEP" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Step-up Auth &amp;amp; L1 Self-Service Gate&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Security Gate: Reset AD &amp;amp; Đổi SĐT OTP]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Bắt buộc xác minh danh tính ngoài băng (MFA / OTP xác thực) cho các yêu cầu L1 rủi ro cao trước khi phát sự kiện kích hoạt Workflow &amp;amp; Approval&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="4850" width="730" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_T_PG" value="&lt;div style='font-size:13px;font-weight:700;'&gt;PostgreSQL &amp;amp; Redis&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[DB + Locks]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Ticket Mirror, Sync Watermark, Dynamic Form, Change, SLA&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="4350" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_T_CONN" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Connector &amp;amp; L1 Hub&lt;/div&gt;&lt;div style='font-size:10px;color:#CCFBF1;margin-top:2px;'&gt;[Container]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Ghi ngược ManageEngine (gắn Origin-Tag) &amp;amp; đồng bộ Jira&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#00897B;strokeColor=#005B4F;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="4565" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_T_MQ" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Event Bus &amp;amp; Notification&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[Kafka + WSS]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Kích hoạt Workflow, cảnh báo SLA &amp;amp; đẩy Daily Briefing&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="4780" width="235" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e0" value="Ticket / Kanban" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_P_WEB" target="c3c_S_TKT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e1" value="Admin 13 P&amp;L" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_P_WEB" target="c3c_S_FORM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e2" value="Change / Calendar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_P_WEB" target="c3c_S_CHG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e3" value="L1 Self-Service" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_P_WEB" target="c3c_S_STEP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e4" value="ME Webhook" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_P_WH" target="c3c_S_SYNC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e5" value="Sync 2 chiều" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_S_TKT" target="c3c_S_SYNC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e6" value="Sync Change" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_S_CHG" target="c3c_S_SYNC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e7" value="Watermark / Lock" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_S_SYNC" target="c3c_T_PG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e8" value="Origin-Tagged API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_S_SYNC" target="c3c_T_CONN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e9" value="SLA / Briefing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_S_SLA" target="c3c_T_MQ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e10" value="Verified L1 Trigger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_S_STEP" target="c3c_T_MQ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3c_e11" value="State / Tasks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3c_S_TKT" target="c3c_T_PG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_sec" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="5105" width="1500" height="865" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_ban" value="&lt;div style='font-size:15px;font-weight:800;color:#0B2545;'&gt;LEVEL 3D — COMPONENT DIAGRAM: CONNECTOR &amp;amp; L1 EXECUTION HUB&lt;/div&gt;&lt;div style='font-size:11px;color:#475569;margin-top:2px;'&gt;Chống quá tải API (Circuit Breaker / Quota / DLQ), cấp phát Credential động từ Secret Vault &amp;amp; tách tuyệt đối quyền Read-only vs Approved-Write&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="30" y="5105" width="1500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_B_CN" value="Container Boundary: Connector &amp; L1 Execution Hub" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="370" y="5195" width="810" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_C_IN1" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Workflow Engine &amp;amp; ITSM Sync&lt;/div&gt;&lt;div style='font-size:10px;color:#E8F4FF;margin-top:2px;'&gt;[Containers]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Lệnh Action Nodes, ghi ngược ManageEngine &amp;amp; đồng bộ Jira&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="5340" width="225" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_C_IN2" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Event Bus &amp;amp; Retry Queue&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[Kafka / DLQ]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Tác vụ bất đồng bộ, thông báo đa kênh &amp;amp; thử lại khi lỗi mạng&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="95" y="5590" width="225" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_R_RES" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Resilience, Rate Limit &amp;amp; Outbound Audit Layer&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Cross-Cutting Reliability Gate]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Circuit Breaker theo từng hệ thống · Exponential Backoff + DLQ · Quota Guard (ManageEngine Cloud) · Outbound Audit Log&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="5245" width="730" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_AD_ME" value="&lt;div style='font-size:13px;font-weight:700;'&gt;ManageEngine Adapter&lt;/div&gt;&lt;div style='font-size:10px;color:#065F46;margin-top:2px;'&gt;[2-Way REST/Webhook]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Bơm header X-Sync-Origin, chuẩn hóa payload Ticket/Change/Solutions&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#99F6E4;strokeColor=#00897B;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="5405" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_AD_DMS" value="&lt;div style='font-size:13px;font-weight:700;'&gt;NewDMS Adapter&lt;/div&gt;&lt;div style='font-size:10px;color:#065F46;margin-top:2px;'&gt;[Webhook + Read-only]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Xác thực chữ ký Webhook, chuẩn hóa NDP/VIN/LSC/WC, tra cứu Read-only&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#99F6E4;strokeColor=#00897B;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="662" y="5405" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_AD_JSAP" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Jira &amp;amp; SAP AMS Adapter&lt;/div&gt;&lt;div style='font-size:10px;color:#065F46;margin-top:2px;'&gt;[Jira 2-way · SAP Read-only]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Đồng bộ Jira Issue/CAB 2 chiều; SAP RFC/OData chỉ dùng quyền Read-only&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#99F6E4;strokeColor=#00897B;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="5405" width="225" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_AD_L1" value="&lt;div style='font-size:13px;font-weight:700;'&gt;L1 Identity &amp;amp; HR Executor&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Approved-Write Only]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Xác thực Signed Approval Token (chưa hết hạn) -&amp;gt; Reset AD, OneDrive, Mail, License, HR&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="5590" width="350" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_AD_MSG" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Omnichannel Notification Adapter&lt;/div&gt;&lt;div style='font-size:10px;color:#065F46;margin-top:2px;'&gt;[Email / Teams / SMS / WSS]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Gửi Teams Adaptive Card duyệt 1-click, Email động, SMS &amp;amp; tôn trọng Do Not Disturb&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#99F6E4;strokeColor=#00897B;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="790" y="5590" width="350" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_R_CRED" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Dynamic Credential Broker (Zero Plaintext Secrets)&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[Security Component]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Lấy token/key ngắn hạn từ Secret Vault theo từng Adapter · Tách biệt Service Account Read-only vs Write · Auto-Rotation&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="5770" width="730" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_EX_ITSM" value="&lt;div style='font-size:13px;font-weight:700;'&gt;ManageEngine · NewDMS · Jira · SAP&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External Enterprise]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;API đích ITSM &amp;amp; Nghiệp vụ VSF&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="5265" width="235" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_EX_L1" value="&lt;div style='font-size:13px;font-weight:700;'&gt;AD · M365 · HR · Teams / Email&lt;/div&gt;&lt;div style='font-size:10px;color:#E2E8F0;margin-top:2px;'&gt;[External Identity &amp;amp; Comms]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Hệ thống thực thi L1 &amp;amp; kênh gửi thông báo&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#475569;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="5480" width="235" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_EX_VAULT" value="&lt;div style='font-size:13px;font-weight:700;'&gt;Secret Vault &amp;amp; KMS&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[HashiCorp / Key Vault]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Lưu trữ tập trung API Keys, Certificates &amp;amp; Service Accounts&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="5695" width="235" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e0" value="Sync / Actions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_C_IN1" target="c3d_R_RES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e1" value="Async Jobs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_C_IN2" target="c3d_R_RES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e2" value="Guarded" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_R_RES" target="c3d_AD_ME">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e3" value="Guarded" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_R_RES" target="c3d_AD_DMS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e4" value="Guarded" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_R_RES" target="c3d_AD_JSAP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e5" value="Token Checked" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_R_RES" target="c3d_AD_L1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e6" value="Notify" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_R_RES" target="c3d_AD_MSG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e7" value="Write Cred" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_AD_L1" target="c3d_R_CRED">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e8" value="API Key" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_AD_ME" target="c3d_R_CRED">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e9" value="Dynamic Fetch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_R_CRED" target="c3d_EX_VAULT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e10" value="REST / Webhook" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_AD_ME" target="c3d_EX_ITSM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e11" value="Jira / SAP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_AD_JSAP" target="c3d_EX_ITSM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e12" value="L1 Write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_AD_L1" target="c3d_EX_L1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3d_e13" value="Email / Teams" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3d_AD_MSG" target="c3d_EX_L1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_sec" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;verticalAlign=top;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="6010" width="1500" height="995" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_ban" value="&lt;div style='font-size:15px;font-weight:800;color:#0B2545;'&gt;LEVEL 4 — CORE DOMAIN MODEL &amp;amp; HARDENED END-TO-END FLOW&lt;/div&gt;&lt;div style='font-size:11px;color:#475569;margin-top:2px;'&gt;Bổ sung SyncStateWatermark (Anti-Loop) &amp;amp; HumanFeedbackEvent · Luồng thực thi có Step-up MFA, Signed Approval Token, Auto-TTL OCR &amp;amp; Immutable Audit&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="30" y="6010" width="1500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_B_DOM" value="C4-A: Core Domain Model (Workflow · Guardrail · Approval Token · Sync Watermark · Human Feedback · Immutable Audit)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="80" y="6100" width="1400" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_B_SEQ" value="C4-B: Hardened End-to-End Runtime Pipeline (Anti-Loop -&gt; OCR TTL -&gt; PII -&gt; Step-up MFA + Approval vs Copilot + Feedback -&gt; Audit)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="80" y="6555" width="1400" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_CL_DEF" value="&lt;div style='font-size:13px;font-weight:700;'&gt;WorkflowDefinition&lt;/div&gt;&lt;div style='font-size:10px;color:#1E40AF;margin-top:2px;'&gt;id · plScope · version · status · executionMode&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;dagSpec: JSON | +publish() · +rollback()&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="110" y="6150" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_CL_NODE" value="&lt;div style='font-size:13px;font-weight:700;'&gt;WorkflowNode&lt;/div&gt;&lt;div style='font-size:10px;color:#1E40AF;margin-top:2px;'&gt;id · nodeType · config · retryMax · timeoutSec&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;TRIGGER | AI | CONTEXT | APPROVAL | ACTION&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="455" y="6150" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_CL_POL" value="&lt;div style='font-size:13px;font-weight:700;'&gt;GuardrailPolicy&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;maskPii · blockedKeywords · minConfidence · stepUpMfa&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;+sanitize() · +blockSecrets()&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="800" y="6150" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_CL_SYNC" value="&lt;div style='font-size:13px;font-weight:700;'&gt;SyncStateWatermark&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;extTicketId · lastOriginTag · meUpdatedAt · versionLock&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;+isLoopEvent() · +resolveConflict()&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="6150" width="305" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_CL_RUN" value="&lt;div style='font-size:13px;font-weight:700;'&gt;WorkflowRun&lt;/div&gt;&lt;div style='font-size:10px;color:#1E40AF;margin-top:2px;'&gt;runId · ticketId · idempotencyKey · status · isDryRun&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;startedAt · finishedAt | +rerunFromFailedNode()&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="110" y="6350" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_CL_APPR" value="&lt;div style='font-size:13px;font-weight:700;'&gt;ApprovalRequest&lt;/div&gt;&lt;div style='font-size:10px;color:#1E40AF;margin-top:2px;'&gt;approvalId · level · decision · signedToken · expiresAt&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;+approve(actor) · +verifyToken() · +escalate()&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="455" y="6350" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_CL_FB" value="&lt;div style='font-size:13px;font-weight:700;'&gt;HumanFeedbackEvent&lt;/div&gt;&lt;div style='font-size:10px;color:#CCFBF1;margin-top:2px;'&gt;feedbackId · targetType · aiPrediction · humanCorrection&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Cập nhật Prompt Registry, Confidence &amp;amp; KB&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#00897B;strokeColor=#005B4F;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="800" y="6350" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_CL_AUD" value="&lt;div style='font-size:13px;font-weight:700;'&gt;AuditEvent (Append-Only)&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;eventId · actor · targetSystem · ticketId · timestamp&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;beforeState -&amp;gt; afterState (Immutable)&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="6350" width="305" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_S1" value="&lt;div style='font-size:13px;font-weight:700;'&gt;1. Trigger &amp;amp; Anti-Loop&lt;/div&gt;&lt;div style='font-size:10px;color:#166534;margin-top:2px;'&gt;[Redis + Origin-Tag]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Chặn Webhook Loop; lưu ảnh lỗi vào Blob (Auto-TTL)&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="105" y="6635" width="175" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_S2" value="&lt;div style='font-size:13px;font-weight:700;'&gt;2. Che PII &amp;amp; Chặn OTP&lt;/div&gt;&lt;div style='font-size:10px;color:#FEE2E2;margin-top:2px;'&gt;[PII Guardrail]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Che SĐT/CCCD; chặn tuyệt đối mật khẩu &amp;amp; mã OTP&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#991B1B;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="310" y="6635" width="185" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_S3" value="&lt;div style='font-size:13px;font-weight:700;'&gt;3. Private AI &amp;amp; RAG&lt;/div&gt;&lt;div style='font-size:10px;color:#EDE9FE;margin-top:2px;'&gt;[VNet LLM + Vector DB]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;OCR, Parse VIN/NDP/Lỗi, chọn 13 P&amp;amp;L &amp;amp; chấm Confidence&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#6C5CE7;strokeColor=#4834D4;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="525" y="6635" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_S4A" value="&lt;div style='font-size:13px;font-weight:700;'&gt;4A. Nhánh L1 Tự động (Auto)&lt;/div&gt;&lt;div style='font-size:10px;color:#166534;margin-top:2px;'&gt;[Step-up MFA -&amp;gt; Approval Signed Token]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Xác minh MFA (Reset AD/OTP) -&amp;gt; Duyệt 1-click -&amp;gt; Vault lấy Cred -&amp;gt; Gọi API AD/M365/HR &amp;amp; đóng ticket&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="765" y="6605" width="325" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_S4B" value="&lt;div style='font-size:13px;font-weight:700;'&gt;4B. Nhánh L2/L3 (Copilot + Feedback)&lt;/div&gt;&lt;div style='font-size:10px;color:#92400E;margin-top:2px;'&gt;[Sự cố phức tạp / Confidence thấp]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Điền form + Gán Technician (Scheduler) -&amp;gt; Suggest Reply / Jira / Change Risk -&amp;gt; Ghi HumanFeedbackEvent khi Tech sửa&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="765" y="6790" width="325" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_S5" value="&lt;div style='font-size:13px;font-weight:700;'&gt;5. Origin-Tagged Sync &amp;amp; Audit&lt;/div&gt;&lt;div style='font-size:10px;color:#CBD5E1;margin-top:2px;'&gt;[ManageEngine + Immutable Audit + KB]&lt;/div&gt;&lt;div style='font-size:11px;margin-top:5px;'&gt;Đồng bộ ManageEngine kèm X-Sync-Origin, ghi Append-Only Audit, sinh bài KB nháp &amp;amp; báo Realtime (DND)&lt;/div&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#102027;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="6690" width="310" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e0" value="1..* contains" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_CL_DEF" target="c4_CL_NODE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e1" value="1 enforces" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_CL_DEF" target="c4_CL_POL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e2" value="0..* spawns" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_CL_DEF" target="c4_CL_RUN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e3" value="0..* token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_CL_RUN" target="c4_CL_APPR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e4" value="1 guards" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_CL_RUN" target="c4_CL_SYNC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e5" value="0..* learns" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_CL_RUN" target="c4_CL_FB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e6" value="1..* emits" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_CL_RUN" target="c4_CL_AUD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e7" value="Idempotent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_S1" target="c4_S2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e8" value="Masked PII" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_S2" target="c4_S3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e9" value="L1 Auto" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_S3" target="c4_S4A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e10" value="L2/L3 Copilot" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_S3" target="c4_S4B">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e11" value="Executed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_S4A" target="c4_S5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e12" value="Assisted" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;startArrow=none;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c4_S4B" target="c4_S5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

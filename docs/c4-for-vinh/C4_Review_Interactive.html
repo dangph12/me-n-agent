@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>C4 v2 Hardened All-in-One — ManageEngine &amp; Agent Workflow (VSF)</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #F1F5F9; color: #0F172A; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: #0B2545; color: #FFF; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+  .topbar h1 { margin: 0; font-size: 16px; font-weight: 700; }
+  .topbar .meta { font-size: 11.5px; color: #CBD5E1; margin-top: 2px; }
+  .nav-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-link { color: #E2E8F0; text-decoration: none; font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 6px; background: rgba(255,255,255,0.10); }
+  .nav-link:hover { background: #1168BD; color: #FFF; }
+  .btn { background: #1168BD; color: #FFF; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 11.5px; }
+  .btn:hover { background: #1D4ED8; }
+  .legend { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; padding: 8px 22px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: #334155; }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+  main { padding: 20px 22px 48px; max-width: 1540px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  .panel { background: #FFFFFF; border-radius: 12px; border: 1px solid #CBD5E1; box-shadow: 0 2px 8px rgba(15,23,42,0.05); overflow: hidden; scroll-margin-top: 86px; }
+  .panel-head { padding: 14px 20px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
+  .panel-head h2 { margin: 0; font-size: 15px; color: #0B2545; }
+  .panel-head p { margin: 4px 0 0; font-size: 12px; color: #64748B; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; padding: 18px 20px; }
+  .card { background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #1168BD; border-radius: 8px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 13.5px; color: #0B2545; }
+  .card p { margin: 0; font-size: 12px; line-height: 1.5; color: #334155; }
+  .card code { background: #E2E8F0; padding: 1px 4px; border-radius: 4px; font-size: 11px; }
+  .svg-wrap { padding: 16px; overflow-x: auto; text-align: center; }
+  .c4-svg { width: 100%; height: auto; max-width: 1460px; display: inline-block; }
+  @media print { .topbar { position: static; } .nav-bar { display: none; } .panel { page-break-after: always; box-shadow: none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Kiến trúc C4 (v2 · Hardened Enterprise) — ManageEngine &amp; Agent Workflow (VSF)</h1>
+    <div class="meta">100% ánh xạ 11 phân hệ XMind · 7 sơ đồ (C1 · C2 · C3-A · C3-B · C3-C · C3-D · C4) trên cùng 1 trang</div>
+  </div>
+  <nav class="nav-bar">
+    <a class="nav-link" href="#sec-sot">SoT &amp; ANBM</a><a class="nav-link" href="#sec-c1">C1: Context</a><a class="nav-link" href="#sec-c2">C2: Containers</a><a class="nav-link" href="#sec-c3a">C3-A: Workflow</a><a class="nav-link" href="#sec-c3b">C3-B: AI Service</a><a class="nav-link" href="#sec-c3c">C3-C: ITSM &amp; Sync</a><a class="nav-link" href="#sec-c3d">C3-D: Connectors</a><a class="nav-link" href="#sec-c4">C4: Domain &amp; Flow</a>
+    <button class="btn" onclick="window.print()">In / Xuất PDF</button>
+  </nav>
+</header>
+<div class="legend">
+  <span class="leg-item"><span class="swatch" style="background:#08427B"></span>Person</span>
+  <span class="leg-item"><span class="swatch" style="background:#1168BD"></span>Core System</span>
+  <span class="leg-item"><span class="swatch" style="background:#2B82C9"></span>Web / Realtime</span>
+  <span class="leg-item"><span class="swatch" style="background:#438DD5"></span>Service / Engine</span>
+  <span class="leg-item"><span class="swatch" style="background:#6C5CE7"></span>AI &amp; Knowledge</span>
+  <span class="leg-item"><span class="swatch" style="background:#00897B"></span>Worker / Feedback</span>
+  <span class="leg-item"><span class="swatch" style="background:#DC2626"></span>Security / Vault / PII / Private AI</span>
+  <span class="leg-item"><span class="swatch" style="background:#263238"></span>DB / Blob / Queue</span>
+  <span class="leg-item"><span class="swatch" style="background:#64748B"></span>External System</span>
+</div>
+<main>
+<section class="panel" id="sec-sot">
+  <div class="panel-head">
+    <h2>Tóm tắt Kiểm soát Trọng yếu (Source-of-Truth Matrix &amp; ANBM Controls)</h2>
+    <p>6 điểm vá kỹ thuật lớn trong bản C4 v2 — bảo đảm chặt chẽ khi thẩm định kỹ thuật &amp; ANBM</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card"><h3>1. Đồng bộ 2 chiều &amp; Chống Webhook Loop</h3><p>ManageEngine là System of Record cho Ticket Core. Gắn header <code>X-Sync-Origin: AGW</code> + Redis Idempotency Key chặn vòng lặp webhook, kết hợp Polling Reconciliation 5 phút &amp; Optimistic Locking.</p></div>
+    <div class="card"><h3>2. Private AI Zone &amp; PII Guardrail</h3><p>100% prompt &amp; ảnh qua <code>PII Redactor</code> (che SĐT/CCCD, chặn tuyệt đối mật khẩu/OTP) trước khi gọi Private LLM Gateway (Azure OpenAI VNet / On-Prem).</p></div>
+    <div class="card"><h3>3. Step-up MFA &amp; Signed Approval Token</h3><p>Tác vụ L1 rủi ro cao (Reset AD, Đổi SĐT OTP) bắt buộc Step-up MFA ngoài băng; L1 Executor chỉ thực thi khi có <code>Signed Approval Token</code> còn hạn (TTL ngắn).</p></div>
+    <div class="card"><h3>4. Secret Vault &amp; Object Storage Auto-TTL</h3><p>100% API Keys &amp; Service Accounts (tách riêng quyền Read-only SAP/NewDMS vs Write AD/M365) lấy động từ Vault/KMS. Ảnh lỗi OCR lưu Blob có Auto-TTL tự xóa.</p></div>
+    <div class="card"><h3>5. Human Feedback &amp; AI Evaluation Loop</h3><p>Mọi chỉnh sửa của Technician trên Category, Suggest Reply hoặc bài KB nháp đều ghi vào <code>HumanFeedbackEvent</code> để hiệu chỉnh Prompt Registry &amp; ngưỡng Confidence.</p></div>
+    <div class="card"><h3>6. Phủ 100% 11 phân hệ XMind ở mức C3</h3><p>Bổ sung trọn vẹn <code>C3-C</code> (Ticket/Kanban, Dynamic Form 13 P&amp;L, Change Calendar/CAB, SLA/Scheduler/3rd Party) và <code>C3-D</code> (Connector Hub, Circuit Breaker, Quota, DLQ).</p></div>
+  </div>
+</section>
+    <section class="panel" id="sec-c1">
+      <div class="panel-head">
+        <h2>LEVEL 1 — SYSTEM CONTEXT DIAGRAM (v2 · Enterprise Hardened)</h2>
+        <p>ManageEngine &amp; Agent Workflow Platform trong hệ sinh thái VSF (4 nhóm người dùng, Private AI Zone &amp; Step-up MFA)</p>
+      </div>
+      <div class="svg-wrap"><svg class="c4-svg" viewBox="0 0 1400 850" width="1400" height="850" xmlns="http://www.w3.org/2000/svg">
+<defs>
+      <marker id="arr_c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <filter id="shd_c1" x="-4%" y="-4%" width="108%" height="112%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>
+      </filter>
+    </defs>
+<path d="M 345.0 85.0 L 370.0 85.0 L 370.0 307.5 L 395.0 307.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)"/>
+<path d="M 530.0 140.0 L 530.0 187.5 L 700.0 187.5 L 700.0 235.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)"/>
+<path d="M 850.0 140.0 L 850.0 187.5 L 700.0 187.5 L 700.0 235.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)"/>
+<path d="M 1035.0 85.0 L 1020.0 85.0 L 1020.0 307.5 L 1005.0 307.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)"/>
+<path d="M 395.0 307.5 L 372.5 307.5 L 372.5 545.0 L 350.0 545.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)" marker-start="url(#arr_c1)"/>
+<path d="M 700.0 380.0 L 700.0 432.5 L 532.5 432.5 L 532.5 485.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)" marker-start="url(#arr_c1)"/>
+<path d="M 700.0 380.0 L 700.0 432.5 L 862.5 432.5 L 862.5 485.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)" marker-start="url(#arr_c1)"/>
+<path d="M 1005.0 307.5 L 1025.0 307.5 L 1025.0 545.0 L 1045.0 545.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)"/>
+<path d="M 395.0 307.5 L 372.5 307.5 L 372.5 735.0 L 350.0 735.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)" marker-start="url(#arr_c1)"/>
+<path d="M 700.0 380.0 L 700.0 527.5 L 532.5 527.5 L 532.5 675.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)"/>
+<path d="M 700.0 380.0 L 700.0 527.5 L 862.5 527.5 L 862.5 675.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)" marker-start="url(#arr_c1)"/>
+<path d="M 1005.0 307.5 L 1025.0 307.5 L 1025.0 735.0 L 1045.0 735.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c1)"/>
+<g filter="url(#shd_c1)">
+<rect x="75" y="30" width="270" height="110" rx="10" fill="#08427B" stroke="#052E56" stroke-width="2"/>
+<text x="210.0" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Người yêu cầu</text>
+<text x="210.0" y="69" text-anchor="middle" font-size="10" font-weight="600" fill="#CFE4FA">[Person: CBNV / Đại lý]</text>
+<text x="210.0" y="85" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Chat trợ lý L0, tạo yêu cầu tự nhiên,</text>
+<text x="210.0" y="98.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Step-up MFA cho tác vụ L1</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="395" y="30" width="270" height="110" rx="10" fill="#08427B" stroke="#052E56" stroke-width="2"/>
+<text x="530.0" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Kỹ thuật viên</text>
+<text x="530.0" y="69" text-anchor="middle" font-size="10" font-weight="600" fill="#CFE4FA">[Person: L1 / L2 / L3]</text>
+<text x="530.0" y="85" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Xử lý Ticket, dùng Copilot,</text>
+<text x="530.0" y="98.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Tasks/Kanban, Lịch trực &amp; Feedback AI</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="715" y="30" width="270" height="110" rx="10" fill="#08427B" stroke="#052E56" stroke-width="2"/>
+<text x="850.0" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Người phê duyệt</text>
+<text x="850.0" y="69" text-anchor="middle" font-size="10" font-weight="600" fill="#CFE4FA">[Person: Quản lý / CAB]</text>
+<text x="850.0" y="85" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Duyệt 1-click yêu cầu L1 (Signed Token)</text>
+<text x="850.0" y="98.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">&amp; duyệt Change CAB</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="1035" y="30" width="270" height="110" rx="10" fill="#08427B" stroke="#052E56" stroke-width="2"/>
+<text x="1170.0" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Quản trị &amp; Lãnh đạo P&amp;L</text>
+<text x="1170.0" y="69" text-anchor="middle" font-size="10" font-weight="600" fill="#CFE4FA">[Person: Admin / Manager]</text>
+<text x="1170.0" y="85" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Thiết kế luồng AI Agent, RBAC 13 P&amp;L,</text>
+<text x="1170.0" y="98.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">hỏi báo cáo AI &amp; Audit</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="395" y="235" width="610" height="145" rx="10" fill="#1168BD" stroke="#0B4884" stroke-width="2"/>
+<text x="700.0" y="259" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">ManageEngine &amp; Agent Workflow Platform</text>
+<text x="700.0" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#DCEEFF">[Software System: VSF Private Cloud / VNet]</text>
+<text x="700.0" y="290" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Cổng tự phục vụ 13 P&amp;L, Đồng bộ 2 chiều ManageEngine (Anti-Loop), Workflow Studio, Copilot</text>
+<text x="700.0" y="303.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">L2/L3, RAG L0, Change CAB, SLA &amp; BI</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="55" y="485" width="295" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="202.5" y="509" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">ManageEngine ServiceDesk Plus</text>
+<text x="202.5" y="524" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[System of Record: ITSM Cloud]</text>
+<text x="202.5" y="540" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Requests, Changes, Solutions Published, SLA,</text>
+<text x="202.5" y="553.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Worklog (2-way + Anti-Loop)</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="385" y="485" width="295" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="532.5" y="509" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">NewDMS Dealer Portal</text>
+<text x="532.5" y="524" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External: Hệ thống Đại lý]</text>
+<text x="532.5" y="540" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Webhook sự cố (verified signature); tra cứu</text>
+<text x="532.5" y="553.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">NDP, VIN, LSC, WC (Read-only)</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="715" y="485" width="295" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="862.5" y="509" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Jira</text>
+<text x="862.5" y="524" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External: Issue &amp; CAB]</text>
+<text x="862.5" y="540" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Đồng bộ 2 chiều Associated Jira Issues &amp;</text>
+<text x="862.5" y="553.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">trạng thái duyệt CAB</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="1045" y="485" width="295" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="1192.5" y="509" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">SAP / SAP AMS</text>
+<text x="1192.5" y="524" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External: ERP · Read-only]</text>
+<text x="1192.5" y="540" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Tra cứu chứng từ, mã lỗi &amp; trạng thái vận</text>
+<text x="1192.5" y="553.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">hành (Service Account Read-only)</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="55" y="675" width="295" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="202.5" y="699" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">AD &amp; Entra ID / Microsoft 365</text>
+<text x="202.5" y="714" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External: SSO/MFA &amp; L1 Write]</text>
+<text x="202.5" y="730" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">SSO + Step-up MFA; Reset AD, OneDrive, Mail,</text>
+<text x="202.5" y="743.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Quota, License (có Approval Token)</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="385" y="675" width="295" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="532.5" y="699" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Hệ thống Nhân sự (HR)</text>
+<text x="532.5" y="714" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External: HRM]</text>
+<text x="532.5" y="730" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">HR Support, cập nhật ngày làm việc cuối sau</text>
+<text x="532.5" y="743.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">phê duyệt</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="715" y="675" width="295" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="862.5" y="699" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Email / MS Teams / SMS</text>
+<text x="862.5" y="714" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External: Kênh giao tiếp]</text>
+<text x="862.5" y="730" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Tiếp nhận yêu cầu, gửi Teams Adaptive Card</text>
+<text x="862.5" y="743.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">duyệt 1-click &amp; cảnh báo SLA</text>
+</g>
+<g filter="url(#shd_c1)">
+<rect x="1045" y="675" width="295" height="120" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="1192.5" y="699" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Private LLM &amp; OCR Gateway</text>
+<text x="1192.5" y="714" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Private VNet / On-Prem AI Zone]</text>
+<text x="1192.5" y="730" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Azure OpenAI VNet / On-Prem · Chỉ nhận</text>
+<text x="1192.5" y="743.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">payload đã che PII &amp; chặn OTP</text>
+</g>
+<rect x="303.1" y="186.8" width="133.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="370.0" y="200.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Chat L0 / Step-up MFA</text>
+<rect x="530.7" y="178.0" width="168.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="615.0" y="191.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Ticket / Copilot / Feedback</text>
+<rect x="728.4" y="178.0" width="93.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="775.0" y="191.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Duyệt L1 / CAB</text>
+<rect x="956.0" y="186.8" width="128.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1020.0" y="200.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Workflow / RBAC / BI</text>
+<rect x="302.7" y="416.8" width="139.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="372.5" y="430.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">2-way Sync + Anti-Loop</text>
+<rect x="555.1" y="423.0" width="122.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="616.2" y="436.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Webhook &amp; Read-only</text>
+<rect x="720.1" y="423.0" width="122.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="781.2" y="436.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Issue &amp; CAB 2 chiều</text>
+<rect x="972.6" y="416.8" width="104.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1025.0" y="430.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Read-only Lookup</text>
+<rect x="305.6" y="511.8" width="133.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="372.5" y="525.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">SSO/MFA &amp; Approved L1</text>
+<rect x="558.0" y="518.0" width="116.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="616.2" y="531.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Approved HR Action</text>
+<rect x="720.1" y="518.0" width="122.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="781.2" y="531.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Email / Teams / SMS</text>
+<rect x="943.6" y="511.8" width="162.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1025.0" y="525.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Private HTTPS (Masked PII)</text>
+</svg></div>
+    </section>
+    <section class="panel" id="sec-c2">
+      <div class="panel-head">
+        <h2>LEVEL 2 — CONTAINER DIAGRAM (v2 · 15 Containers + Security &amp; Storage Plane)</h2>
+        <p>Bổ sung Realtime Notification Hub, Object Storage (Auto-TTL OCR), Secret Vault &amp; KMS, Anti-Loop Sync &amp; Human Feedback Loop</p>
+      </div>
+      <div class="svg-wrap"><svg class="c4-svg" viewBox="0 0 1480 1060" width="1480" height="1060" xmlns="http://www.w3.org/2000/svg">
+<defs>
+      <marker id="arr_c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <filter id="shd_c2" x="-4%" y="-4%" width="108%" height="112%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>
+      </filter>
+    </defs>
+<rect x="20" y="135" width="1440" height="725" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="36" y="159" font-size="13" font-weight="700" fill="#334155">System Boundary: ManageEngine &amp; Agent Workflow Platform (VSF Private Cloud / VNet)</text>
+<path d="M 440.0 60.0 L 495.0 60.0 L 495.0 232.5 L 550.0 232.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 1040.0 60.0 L 1055.0 60.0 L 1055.0 232.5 L 1070.0 232.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)" marker-start="url(#arr_c2)"/>
+<path d="M 550.0 232.5 L 567.5 232.5 L 567.5 232.5 L 585.0 232.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 585.0 232.5 L 482.5 232.5 L 482.5 395.0 L 380.0 395.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 585.0 232.5 L 660.0 232.5 L 660.0 395.0 L 735.0 395.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 810.0 285.0 L 810.0 310.0 L 925.0 310.0 L 925.0 335.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 215.0 455.0 L 215.0 560.0 L 157.5 560.0 L 157.5 665.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 215.0 455.0 L 215.0 480.0 L 365.0 480.0 L 365.0 505.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)" marker-start="url(#arr_c2)"/>
+<path d="M 735.0 395.0 L 747.5 395.0 L 747.5 395.0 L 760.0 395.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 735.0 395.0 L 727.5 395.0 L 727.5 555.0 L 720.0 555.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 405.0 395.0 L 542.5 395.0 L 542.5 555.0 L 680.0 555.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)" marker-start="url(#arr_c2)"/>
+<path d="M 760.0 395.0 L 632.5 395.0 L 632.5 742.5 L 505.0 742.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 925.0 455.0 L 925.0 560.0 L 630.0 560.0 L 630.0 665.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 925.0 455.0 L 925.0 560.0 L 1092.5 560.0 L 1092.5 665.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 925.0 455.0 L 925.0 682.5 L 1215.0 682.5 L 1215.0 910.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 1115.0 395.0 L 1042.5 395.0 L 1042.5 742.5 L 970.0 742.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 1272.5 335.0 L 1272.5 310.0 L 1250.0 310.0 L 1250.0 285.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 680.0 555.0 L 700.0 555.0 L 700.0 555.0 L 720.0 555.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 1430.0 555.0 L 1322.5 555.0 L 1322.5 742.5 L 1215.0 742.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)"/>
+<path d="M 720.0 555.0 L 600.0 555.0 L 600.0 967.5 L 480.0 967.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)" marker-start="url(#arr_c2)"/>
+<path d="M 1075.0 605.0 L 1075.0 757.5 L 740.0 757.5 L 740.0 910.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c2)" marker-start="url(#arr_c2)"/>
+<g filter="url(#shd_c2)">
+<rect x="440" y="20" width="600" height="80" rx="10" fill="#08427B" stroke="#052E56" stroke-width="2"/>
+<text x="740.0" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">4 Nhóm Người dùng (Requester · Technician · Approver/CAB · Admin/P&amp;L)</text>
+<text x="740.0" y="59" text-anchor="middle" font-size="10" font-weight="600" fill="#CFE4FA">[Web Browser / MS Teams · HTTPS + WSS]</text>
+<text x="740.0" y="75" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Entra ID SSO + Step-up MFA cho tác vụ nhạy cảm</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="50" y="180" width="500" height="105" rx="10" fill="#2B82C9" stroke="#1C5B8E" stroke-width="2"/>
+<text x="300.0" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Web Portal &amp; Workflow Studio</text>
+<text x="300.0" y="219" text-anchor="middle" font-size="10" font-weight="600" fill="#E0F2FE">[React / Next.js SPA]</text>
+<text x="300.0" y="235" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Portal L0/L1, Ticket Kanban/Copilot, Change Calendar, Workflow Canvas,</text>
+<text x="300.0" y="248.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Dashboard BI &amp; Admin</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="585" y="180" width="450" height="105" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="810.0" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">API Gateway &amp; Auth Proxy</text>
+<text x="810.0" y="219" text-anchor="middle" font-size="10" font-weight="600" fill="#E8F4FF">[Kong / NGINX · OIDC + Step-up MFA]</text>
+<text x="810.0" y="235" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">SSO Entra ID, RBAC 13 P&amp;L, Rate Limit, Request Correlation ID &amp;</text>
+<text x="810.0" y="248.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Audit</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="1070" y="180" width="360" height="105" rx="10" fill="#2B82C9" stroke="#1C5B8E" stroke-width="2"/>
+<text x="1250.0" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Realtime Notification Hub</text>
+<text x="1250.0" y="219" text-anchor="middle" font-size="10" font-weight="600" fill="#E0F2FE">[WebSocket / SSE Server]</text>
+<text x="1250.0" y="235" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Chuông thông báo realtime, bộ lọc Do Not Disturb, đẩy</text>
+<text x="1250.0" y="248.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Daily Briefing &amp; Approval</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="50" y="335" width="330" height="120" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="215.0" y="359" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">ITSM Core, Sync &amp; Governance</text>
+<text x="215.0" y="374" text-anchor="middle" font-size="10" font-weight="600" fill="#E8F4FF">[Backend Service]</text>
+<text x="215.0" y="390" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">ManageEngine 2-way Sync (Anti-Loop), Dynamic Form</text>
+<text x="215.0" y="403.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">13 P&amp;L, Ticket/Tasks, Change/CAB, Step-up Gate</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="405" y="335" width="330" height="120" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="570.0" y="359" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Agent Workflow Engine</text>
+<text x="570.0" y="374" text-anchor="middle" font-size="10" font-weight="600" fill="#E8F4FF">[Durable Orchestrator]</text>
+<text x="570.0" y="390" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">DAG Compiler, Triggers, Retry, Approval Token</text>
+<text x="570.0" y="403.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Gate, Sandbox Dry-Run, Run History</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="760" y="335" width="330" height="120" rx="10" fill="#6C5CE7" stroke="#4834D4" stroke-width="2"/>
+<text x="925.0" y="359" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">AI &amp; Knowledge Service</text>
+<text x="925.0" y="374" text-anchor="middle" font-size="10" font-weight="600" fill="#EDE9FE">[Python / FastAPI]</text>
+<text x="925.0" y="390" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">PII Redactor, OCR, Auto-Triage, Copilot, RAG L0,</text>
+<text x="925.0" y="403.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Auto-KB, NL BI &amp; Human Feedback Loop</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="1115" y="335" width="315" height="120" rx="10" fill="#00897B" stroke="#005B4F" stroke-width="2"/>
+<text x="1272.5" y="359" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">SLA Watchdog &amp; Scheduler</text>
+<text x="1272.5" y="374" text-anchor="middle" font-size="10" font-weight="600" fill="#CCFBF1">[Worker Service]</text>
+<text x="1272.5" y="390" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Due By realtime, Mark Unavailability -&gt;</text>
+<text x="1272.5" y="403.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Reassign, nhắc 3rd Party, Time Elapsed,</text>
+<text x="1272.5" y="417.0" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Briefing</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="50" y="515" width="630" height="90" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="365.0" cy="517" rx="315.0" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="365.0" y="541" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Event Bus &amp; Task Queue</text>
+<text x="365.0" y="556" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[Kafka / RabbitMQ]</text>
+<text x="365.0" y="572" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Webhooks, Sync Events, Async Workflow Jobs, SLA Events, Feedback Stream, Retry Topics &amp; DLQ</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="720" y="505" width="710" height="100" rx="10" fill="#00897B" stroke="#005B4F" stroke-width="2"/>
+<text x="1075.0" y="529" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Connector &amp; L1 Execution Hub</text>
+<text x="1075.0" y="544" text-anchor="middle" font-size="10" font-weight="600" fill="#CCFBF1">[Integration Workers · Circuit Breaker + Rate Limiter]</text>
+<text x="1075.0" y="560" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">ManageEngine (Origin-Tag), NewDMS, Jira, SAP (Read-only), AD/M365/HR (Write có Approval Token),</text>
+<text x="1075.0" y="573.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Email/Teams/SMS</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="45" y="675" width="225" height="145" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="157.5" cy="677" rx="112.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="157.5" y="701" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Operational DB</text>
+<text x="157.5" y="716" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[PostgreSQL]</text>
+<text x="157.5" y="732" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Workflows, Sync Watermarks,</text>
+<text x="157.5" y="745.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Approvals, Feedback, Immutable</text>
+<text x="157.5" y="759.0" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Audit</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="285" y="675" width="220" height="145" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="395.0" cy="677" rx="110.0" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="395.0" y="701" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Vector DB</text>
+<text x="395.0" y="716" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[pgvector / Qdrant]</text>
+<text x="395.0" y="732" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Solutions (20+ Topics / 17</text>
+<text x="395.0" y="745.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">NewDMS) &amp; Previous Requests</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="520" y="675" width="220" height="145" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="630.0" cy="677" rx="110.0" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="630.0" y="701" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Analytics Store</text>
+<text x="630.0" y="716" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[ClickHouse / Replica]</text>
+<text x="630.0" y="732" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">26+ nhóm báo cáo P&amp;L,</text>
+<text x="630.0" y="745.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Drill-Down, Anomaly &amp; AI Metrics</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="755" y="675" width="215" height="145" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="862.5" cy="677" rx="107.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="862.5" y="701" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Cache &amp; Lock</text>
+<text x="862.5" y="716" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[Redis]</text>
+<text x="862.5" y="732" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Sessions, Scheduler, Anti-Loop &amp;</text>
+<text x="862.5" y="745.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Idempotency Keys</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="985" y="675" width="215" height="145" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1092.5" cy="677" rx="107.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1092.5" y="701" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Object Storage</text>
+<text x="1092.5" y="716" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[MinIO / Azure Blob]</text>
+<text x="1092.5" y="732" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Ảnh OCR (Auto-TTL tự xóa),</text>
+<text x="1092.5" y="745.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Attachments &amp; Export Excel/PDF</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="1215" y="665" width="220" height="155" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="1325.0" y="689" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Secret Vault &amp; KMS</text>
+<text x="1325.0" y="704" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Vault / Key Vault]</text>
+<text x="1325.0" y="720" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">API Keys, Service Accounts</text>
+<text x="1325.0" y="733.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">(Read/Write), AES-256 Rotation</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="50" y="910" width="430" height="115" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="265.0" y="934" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">ManageEngine · NewDMS · Jira · SAP</text>
+<text x="265.0" y="949" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External: ITSM &amp; Enterprise Systems]</text>
+<text x="265.0" y="965" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">2-way Ticket/CAB Sync, tra cứu VIN/NDP/LSC/WC, SAP Read-only</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="525" y="910" width="430" height="115" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="740.0" y="934" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">AD · Entra ID / M365 · HR · Email / Teams</text>
+<text x="740.0" y="949" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External: Identity, Approved L1 &amp; Channels]</text>
+<text x="740.0" y="965" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">SSO/MFA, thực thi L1 sau Approval Token, Adaptive Cards &amp; Email</text>
+</g>
+<g filter="url(#shd_c2)">
+<rect x="1000" y="910" width="430" height="115" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="1215.0" y="934" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Private LLM &amp; OCR Gateway</text>
+<text x="1215.0" y="949" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Private VNet / On-Prem AI Zone]</text>
+<text x="1215.0" y="965" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Chỉ nhận dữ liệu đã che PII, không lưu trữ prompt khách hàng</text>
+</g>
+<rect x="467.0" y="136.8" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="495.0" y="150.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">HTTPS</text>
+<rect x="1027.0" y="136.8" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1055.0" y="150.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">WSS</text>
+<rect x="539.5" y="223.0" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="567.5" y="236.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">REST</text>
+<rect x="454.5" y="304.2" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="482.5" y="317.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">API</text>
+<rect x="619.2" y="304.2" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="660.0" y="317.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Studio / Run</text>
+<rect x="815.1" y="300.5" width="104.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="867.5" y="313.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Search / L0 / BI</text>
+<rect x="145.4" y="550.5" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="186.2" y="563.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sync / State</text>
+<rect x="262.0" y="470.5" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="290.0" y="483.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Events</text>
+<rect x="718.3" y="385.5" width="58.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="747.5" y="398.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">AI Nodes</text>
+<rect x="699.5" y="465.5" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="727.5" y="478.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Actions</text>
+<rect x="501.7" y="465.5" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="542.5" y="478.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Jobs / Retry</text>
+<rect x="604.5" y="559.2" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="632.5" y="572.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">RAG</text>
+<rect x="736.7" y="550.5" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="777.5" y="563.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">BI / Metrics</text>
+<rect x="980.8" y="550.5" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1008.8" y="563.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">OCR TTL</text>
+<rect x="1035.0" y="673.0" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1070.0" y="686.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Masked PII</text>
+<rect x="1010.4" y="559.2" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1042.5" y="572.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Scheduler</text>
+<rect x="1206.0" y="300.5" width="110.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1261.2" y="313.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Alerts / Briefing</text>
+<rect x="662.1" y="545.5" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="700.0" y="558.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Async Tasks</text>
+<rect x="1278.8" y="639.2" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1322.5" y="652.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Dynamic Creds</text>
+<rect x="556.3" y="751.8" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="600.0" y="765.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">API / Webhook</text>
+<rect x="860.9" y="748.0" width="93.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="907.5" y="761.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Approved Write</text>
+</svg></div>
+    </section>
+    <section class="panel" id="sec-c3a">
+      <div class="panel-head">
+        <h2>LEVEL 3A — COMPONENT DIAGRAM: AGENT WORKFLOW ENGINE</h2>
+        <p>Ánh xạ phân hệ &#x27;Thiết kế luồng AI Agent&#x27; (DAG Canvas, Triggers, Durable Runtime, Signed Approval Gate, Sandbox &amp; Rerun)</p>
+      </div>
+      <div class="svg-wrap"><svg class="c4-svg" viewBox="0 0 1440 800" width="1440" height="800" xmlns="http://www.w3.org/2000/svg">
+<defs>
+      <marker id="arr_c3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <filter id="shd_c3a" x="-4%" y="-4%" width="108%" height="112%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>
+      </filter>
+    </defs>
+<rect x="320" y="25" width="800" height="740" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="336" y="49" font-size="13" font-weight="700" fill="#334155">Container Boundary: Agent Workflow Engine</text>
+<path d="M 270.0 137.5 L 315.0 137.5 L 315.0 137.5 L 360.0 137.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 270.0 137.5 L 505.0 137.5 L 505.0 137.5 L 740.0 137.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 270.0 352.5 L 315.0 352.5 L 315.0 315.0 L 360.0 315.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 270.0 567.5 L 315.0 567.5 L 315.0 507.5 L 360.0 507.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 575.0 315.0 L 590.0 315.0 L 590.0 315.0 L 605.0 315.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 910.0 195.0 L 910.0 225.0 L 722.5 225.0 L 722.5 255.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 722.5 375.0 L 722.5 412.5 L 530.0 412.5 L 530.0 450.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)" marker-start="url(#arr_c3a)"/>
+<path d="M 840.0 315.0 L 855.0 315.0 L 855.0 315.0 L 870.0 315.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 722.5 375.0 L 722.5 412.5 L 910.0 412.5 L 910.0 450.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 722.5 375.0 L 722.5 497.5 L 720.0 497.5 L 720.0 620.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 840.0 315.0 L 1005.0 315.0 L 1005.0 152.5 L 1170.0 152.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 1080.0 315.0 L 1125.0 315.0 L 1125.0 352.5 L 1170.0 352.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 700.0 137.5 L 935.0 137.5 L 935.0 552.5 L 1170.0 552.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<path d="M 1080.0 507.5 L 1125.0 507.5 L 1125.0 552.5 L 1170.0 552.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3a)"/>
+<g filter="url(#shd_c3a)">
+<rect x="35" y="80" width="235" height="115" rx="10" fill="#2B82C9" stroke="#1C5B8E" stroke-width="2"/>
+<text x="152.5" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Workflow Studio UI</text>
+<text x="152.5" y="119" text-anchor="middle" font-size="10" font-weight="600" fill="#E0F2FE">[Container: Web SPA]</text>
+<text x="152.5" y="135" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Canvas kéo thả, cấu hình node, Test</text>
+<text x="152.5" y="148.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Run, Publish &amp; Run History</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="35" y="305" width="235" height="105" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="152.5" cy="307" rx="117.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="152.5" y="331" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Event Bus &amp; Cron</text>
+<text x="152.5" y="346" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[Container: Kafka / Queue]</text>
+<text x="152.5" y="362" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Ticket mới, đổi status,</text>
+<text x="152.5" y="375.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Email/Teams, Webhook NewDMS, SLA</text>
+<text x="152.5" y="389.0" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Event</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="35" y="510" width="235" height="115" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="152.5" y="534" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Approval Center / Teams</text>
+<text x="152.5" y="549" text-anchor="middle" font-size="10" font-weight="600" fill="#E8F4FF">[Container: ITSM Core]</text>
+<text x="152.5" y="565" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Phản hồi duyệt / từ chối 1-click từ</text>
+<text x="152.5" y="578.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Quản lý hoặc CAB</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="360" y="80" width="340" height="115" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="530.0" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">DAG Compiler &amp; Version Manager</text>
+<text x="530.0" y="119" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="530.0" y="135" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Validate Canvas, If/Else/Switch, Versioning,</text>
+<text x="530.0" y="148.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Publish &amp; Rollback</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="740" y="80" width="340" height="115" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="910.0" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Sandbox &amp; Test-Run Simulator</text>
+<text x="910.0" y="119" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="910.0" y="135" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Chạy mô phỏng Dry-run trên ticket mẫu, xem I/O</text>
+<text x="910.0" y="148.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">từng node, không ghi thật</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="360" y="255" width="215" height="120" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="467.5" y="279" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Trigger Listener</text>
+<text x="467.5" y="294" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="467.5" y="310" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Khớp luật theo P&amp;L, trạng thái,</text>
+<text x="467.5" y="323.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">webhook, SLA &amp; Idempotency Key</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="605" y="255" width="235" height="120" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="722.5" y="279" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Durable Execution Runtime</text>
+<text x="722.5" y="294" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component: Core]</text>
+<text x="722.5" y="310" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Chạy tuần tự/song song, Loop,</text>
+<text x="722.5" y="323.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Retry, Timeout &amp; Error Handler</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="870" y="255" width="210" height="120" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="975.0" y="279" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Action Dispatcher</text>
+<text x="975.0" y="294" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="975.0" y="310" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Ticket, Merge, Task, Jira,</text>
+<text x="975.0" y="323.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Change, L1 API (kèm Token) &amp;</text>
+<text x="975.0" y="337.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Notify</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="360" y="450" width="340" height="115" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="530.0" y="474" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Approval Gate Manager</text>
+<text x="530.0" y="489" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component: HITL + Signed Token]</text>
+<text x="530.0" y="505" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Duyệt 1/đa cấp, auto-approve chuẩn, sinh Signed</text>
+<text x="530.0" y="518.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Token (TTL ngắn), Escalate</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="740" y="450" width="340" height="115" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="910.0" y="474" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Run History &amp; Rerun Manager</text>
+<text x="910.0" y="489" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="910.0" y="505" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Lưu vết từng quyết định AI, I/O đã che PII &amp; hỗ</text>
+<text x="910.0" y="518.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">trợ Rerun từ node lỗi</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="360" y="620" width="720" height="100" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="720.0" y="644" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Execution Policy &amp; Safety Guard</text>
+<text x="720.0" y="659" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Component: Cross-Cutting Guardrail]</text>
+<text x="720.0" y="675" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Ép chế độ Copilot vs Auto theo P&amp;L · Kiểm tra Confidence Threshold · Giới hạn API Rate &amp; Timeout ·</text>
+<text x="720.0" y="688.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Idempotency</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="1170" y="95" width="235" height="115" rx="10" fill="#6C5CE7" stroke="#4834D4" stroke-width="2"/>
+<text x="1287.5" y="119" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">AI &amp; Knowledge Service</text>
+<text x="1287.5" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="#EDE9FE">[Container]</text>
+<text x="1287.5" y="150" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Thực thi AI Nodes (OCR, Parse,</text>
+<text x="1287.5" y="163.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Triage, Copilot, RAG)</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="1170" y="295" width="235" height="115" rx="10" fill="#00897B" stroke="#005B4F" stroke-width="2"/>
+<text x="1287.5" y="319" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Connector &amp; L1 Hub</text>
+<text x="1287.5" y="334" text-anchor="middle" font-size="10" font-weight="600" fill="#CCFBF1">[Container]</text>
+<text x="1287.5" y="350" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Gọi ManageEngine, Jira, NewDMS, AD,</text>
+<text x="1287.5" y="363.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">M365, HR, Teams</text>
+</g>
+<g filter="url(#shd_c3a)">
+<rect x="1170" y="505" width="235" height="105" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1287.5" cy="507" rx="117.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1287.5" y="531" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">PostgreSQL &amp; Redis</text>
+<text x="1287.5" y="546" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[Database / Cache]</text>
+<text x="1287.5" y="562" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Workflow Definitions, Versions, Run</text>
+<text x="1287.5" y="575.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Logs, Approvals, Audit</text>
+</g>
+<rect x="268.4" y="128.0" width="93.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="315.0" y="141.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Save / Publish</text>
+<rect x="475.8" y="128.0" width="58.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="505.0" y="141.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Test Run</text>
+<rect x="271.3" y="324.2" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="315.0" y="337.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Events / Cron</text>
+<rect x="262.6" y="528.0" width="104.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="315.0" y="541.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Approve / Reject</text>
+<rect x="557.9" y="305.5" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="590.0" y="318.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Start Run</text>
+<rect x="775.5" y="215.5" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="816.2" y="228.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Dry-run Mode</text>
+<rect x="582.5" y="403.0" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="626.2" y="416.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Pause / Token</text>
+<rect x="817.1" y="305.5" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="855.0" y="318.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Run Actions</text>
+<rect x="784.1" y="403.0" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="816.2" y="416.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Log Steps</text>
+<rect x="674.6" y="488.0" width="93.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="721.2" y="501.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Enforce Policy</text>
+<rect x="964.2" y="224.2" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1005.0" y="237.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">AI &amp; Context</text>
+<rect x="1087.1" y="324.2" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="337.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Execute API</text>
+<rect x="902.9" y="335.5" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="935.0" y="348.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Store DAG</text>
+<rect x="1087.1" y="520.5" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="533.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Write Audit</text>
+</svg></div>
+    </section>
+    <section class="panel" id="sec-c3b">
+      <div class="panel-head">
+        <h2>LEVEL 3B — COMPONENT DIAGRAM: AI &amp; KNOWLEDGE SERVICE</h2>
+        <p>PII Guardrail bắt buộc tại biên, OCR (Auto-TTL Blob), Auto-Triage, Copilot, RAG L0, Auto-KB &amp; Human Feedback Loop</p>
+      </div>
+      <div class="svg-wrap"><svg class="c4-svg" viewBox="0 0 1440 815" width="1440" height="815" xmlns="http://www.w3.org/2000/svg">
+<defs>
+      <marker id="arr_c3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <filter id="shd_c3b" x="-4%" y="-4%" width="108%" height="112%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>
+      </filter>
+    </defs>
+<rect x="310" y="25" width="810" height="755" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="326" y="49" font-size="13" font-weight="700" fill="#334155">Container Boundary: AI &amp; Knowledge Service</text>
+<path d="M 260.0 202.5 L 305.0 202.5 L 305.0 125.0 L 350.0 125.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 260.0 452.5 L 305.0 452.5 L 305.0 125.0 L 350.0 125.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 260.0 452.5 L 305.0 452.5 L 305.0 665.0 L 350.0 665.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 350.0 125.0 L 462.5 125.0 L 462.5 292.5 L 575.0 292.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 715.0 175.0 L 715.0 202.5 L 714.5 202.5 L 714.5 230.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 1080.0 125.0 L 967.5 125.0 L 967.5 292.5 L 855.0 292.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 715.0 175.0 L 715.0 295.0 L 462.5 295.0 L 462.5 415.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 715.0 175.0 L 715.0 295.0 L 714.5 295.0 L 714.5 415.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 715.0 175.0 L 715.0 295.0 L 967.5 295.0 L 967.5 415.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 575.0 292.5 L 872.5 292.5 L 872.5 300.0 L 1170.0 300.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 575.0 292.5 L 872.5 292.5 L 872.5 137.5 L 1170.0 137.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 1080.0 292.5 L 1125.0 292.5 L 1125.0 137.5 L 1170.0 137.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 575.0 477.5 L 872.5 477.5 L 872.5 462.5 L 1170.0 462.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 827.0 477.5 L 998.5 477.5 L 998.5 462.5 L 1170.0 462.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 1080.0 477.5 L 1125.0 477.5 L 1125.0 627.5 L 1170.0 627.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<path d="M 1080.0 665.0 L 1125.0 665.0 L 1125.0 627.5 L 1170.0 627.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3b)"/>
+<g filter="url(#shd_c3b)">
+<rect x="35" y="145" width="225" height="115" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="147.5" y="169" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Agent Workflow Engine</text>
+<text x="147.5" y="184" text-anchor="middle" font-size="10" font-weight="600" fill="#E8F4FF">[Container]</text>
+<text x="147.5" y="200" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Gọi AI Nodes &amp; Context Lookup</text>
+<text x="147.5" y="213.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">trong quá trình chạy luồng</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="35" y="395" width="225" height="115" rx="10" fill="#2B82C9" stroke="#1C5B8E" stroke-width="2"/>
+<text x="147.5" y="419" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Web Portal &amp; ITSM Core</text>
+<text x="147.5" y="434" text-anchor="middle" font-size="10" font-weight="600" fill="#E0F2FE">[Container]</text>
+<text x="147.5" y="450" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Unified Search, Chatbot L0,</text>
+<text x="147.5" y="463.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Copilot màn hình Ticket, Hỏi BI &amp;</text>
+<text x="147.5" y="477.0" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">gửi Feedback</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="350" y="75" width="730" height="100" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="715.0" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">PII Redactor &amp; Guardrail Policy Filter</text>
+<text x="715.0" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Security Boundary: Bắt buộc mọi luồng đi qua]</text>
+<text x="715.0" y="130" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Che SĐT, CCCD, email/tên khách hàng trước khi gửi LLM · Chặn tuyệt đối mật khẩu &amp; mã OTP · Chống Prompt</text>
+<text x="715.0" y="143.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Injection</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="350" y="230" width="225" height="125" rx="10" fill="#D4CCFF" stroke="#6C5CE7" stroke-width="2"/>
+<text x="462.5" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">OCR &amp; Entity Extractor</text>
+<text x="462.5" y="269" text-anchor="middle" font-size="10" font-weight="600" fill="#3B28A8">[Component]</text>
+<text x="462.5" y="285" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Đọc ảnh từ Blob (gắn cờ xóa TTL);</text>
+<text x="462.5" y="298.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">bóc tách VIN, NDP, Đại lý,</text>
+<text x="462.5" y="312.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">LSC/WC, mã lỗi</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="602" y="230" width="225" height="125" rx="10" fill="#D4CCFF" stroke="#6C5CE7" stroke-width="2"/>
+<text x="714.5" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Auto-Triage &amp; Dedup</text>
+<text x="714.5" y="269" text-anchor="middle" font-size="10" font-weight="600" fill="#3B28A8">[Component]</text>
+<text x="714.5" y="285" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Chọn đúng 13 P&amp;L Catalog,</text>
+<text x="714.5" y="298.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Category, Priority, Confidence &amp;</text>
+<text x="714.5" y="312.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">phát hiện trùng Merge</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="855" y="230" width="225" height="125" rx="10" fill="#D4CCFF" stroke="#6C5CE7" stroke-width="2"/>
+<text x="967.5" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Ticket &amp; Change Copilot</text>
+<text x="967.5" y="269" text-anchor="middle" font-size="10" font-weight="600" fill="#3B28A8">[Component]</text>
+<text x="967.5" y="285" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Tóm tắt Conversations, Suggest</text>
+<text x="967.5" y="298.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Reply, Jira Draft, Change Risk &amp;</text>
+<text x="967.5" y="312.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Rollback Plan</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="350" y="415" width="225" height="125" rx="10" fill="#D4CCFF" stroke="#6C5CE7" stroke-width="2"/>
+<text x="462.5" y="439" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">RAG &amp; L0 Deflection Bot</text>
+<text x="462.5" y="454" text-anchor="middle" font-size="10" font-weight="600" fill="#3B28A8">[Component]</text>
+<text x="462.5" y="470" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Unified AI Search &amp; Chatbot L0</text>
+<text x="462.5" y="483.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">trả lời có trích dẫn bài Solution</text>
+<text x="462.5" y="497.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">chuẩn</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="602" y="415" width="225" height="125" rx="10" fill="#D4CCFF" stroke="#6C5CE7" stroke-width="2"/>
+<text x="714.5" y="439" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Auto-KB Harvester</text>
+<text x="714.5" y="454" text-anchor="middle" font-size="10" font-weight="600" fill="#3B28A8">[Component]</text>
+<text x="714.5" y="470" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Chuyển ticket đóng thành Solution</text>
+<text x="714.5" y="483.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">nháp cho 20+ Topics (17 mục</text>
+<text x="714.5" y="497.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">NewDMS)</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="855" y="415" width="225" height="125" rx="10" fill="#D4CCFF" stroke="#6C5CE7" stroke-width="2"/>
+<text x="967.5" y="439" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">NL-to-Query &amp; Anomaly</text>
+<text x="967.5" y="454" text-anchor="middle" font-size="10" font-weight="600" fill="#3B28A8">[Component]</text>
+<text x="967.5" y="470" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Hỏi đáp báo cáo tiếng Việt &amp; cảnh</text>
+<text x="967.5" y="483.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">báo đột biến Đại lý / dòng xe /</text>
+<text x="967.5" y="497.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">mã lỗi</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="350" y="605" width="730" height="120" rx="10" fill="#00897B" stroke="#005B4F" stroke-width="2"/>
+<text x="715.0" y="629" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Human Feedback Loop · Prompt Registry · AI Evaluation</text>
+<text x="715.0" y="644" text-anchor="middle" font-size="10" font-weight="600" fill="#CCFBF1">[Component: Continuous Improvement]</text>
+<text x="715.0" y="660" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Thu nhận chỉnh sửa từ Technician (Category/Reply/KB) -&gt; cập nhật Prompt Registry theo P&amp;L, hiệu chỉnh</text>
+<text x="715.0" y="673.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Confidence Threshold &amp; ghi AI Accuracy vào OLAP</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="1170" y="80" width="235" height="115" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="1287.5" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Private LLM &amp; OCR</text>
+<text x="1287.5" y="119" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Private VNet / On-Prem]</text>
+<text x="1287.5" y="135" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Suy luận, OCR &amp; Embeddings (chỉ</text>
+<text x="1287.5" y="148.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">nhận payload đã che PII)</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="1170" y="255" width="235" height="100" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1287.5" cy="257" rx="117.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1287.5" y="281" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Object Storage</text>
+<text x="1287.5" y="296" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[MinIO / Azure Blob]</text>
+<text x="1287.5" y="312" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Đọc ảnh lỗi OCR &amp; kích hoạt</text>
+<text x="1287.5" y="325.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Auto-TTL xóa bản tạm</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="1170" y="415" width="235" height="105" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1287.5" cy="417" rx="117.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1287.5" y="441" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Vector DB</text>
+<text x="1287.5" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[pgvector / Qdrant]</text>
+<text x="1287.5" y="472" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Index Solutions (17 mục NewDMS) &amp;</text>
+<text x="1287.5" y="485.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Previous Requests</text>
+</g>
+<g filter="url(#shd_c3b)">
+<rect x="1170" y="580" width="235" height="105" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1287.5" cy="582" rx="117.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1287.5" y="606" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Analytics Store</text>
+<text x="1287.5" y="621" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[ClickHouse / Replica]</text>
+<text x="1287.5" y="637" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">26+ nhóm báo cáo P&amp;L &amp; chỉ số chất</text>
+<text x="1287.5" y="650.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">lượng AI</text>
+</g>
+<rect x="267.1" y="154.2" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="167.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Workflow AI</text>
+<rect x="252.6" y="279.2" width="104.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="292.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Search / L0 / BI</text>
+<rect x="255.5" y="549.2" width="99.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="562.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Tech Correction</text>
+<rect x="430.4" y="199.2" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="462.5" y="212.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sanitized</text>
+<rect x="682.6" y="193.0" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="714.8" y="206.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sanitized</text>
+<rect x="935.4" y="199.2" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="967.5" y="212.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sanitized</text>
+<rect x="556.6" y="285.5" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="588.8" y="298.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sanitized</text>
+<rect x="682.6" y="285.5" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="714.8" y="298.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sanitized</text>
+<rect x="809.1" y="285.5" width="64.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="841.2" y="298.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sanitized</text>
+<rect x="837.5" y="286.8" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872.5" y="300.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Read + TTL</text>
+<rect x="828.8" y="205.5" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872.5" y="218.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">OCR / Extract</text>
+<rect x="1095.8" y="205.5" width="58.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="218.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Generate</text>
+<rect x="823.0" y="460.5" width="99.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872.5" y="473.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Semantic Search</text>
+<rect x="960.6" y="460.5" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="998.5" y="473.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Index Draft</text>
+<rect x="1081.3" y="543.0" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="556.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Read-only SQL</text>
+<rect x="1084.2" y="636.8" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="650.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Eval Metrics</text>
+</svg></div>
+    </section>
+    <section class="panel" id="sec-c3c">
+      <div class="panel-head">
+        <h2>LEVEL 3C — COMPONENT DIAGRAM: ITSM CORE, SYNC, CHANGE &amp; SLA</h2>
+        <p>Bám sát 100% nhánh Ticket, Change/CAB, SLA/Scheduler, Quản trị 13 P&amp;L &amp; Step-up MFA L1 — giải quyết triệt để bài toán đồng bộ ManageEngine</p>
+      </div>
+      <div class="svg-wrap"><svg class="c4-svg" viewBox="0 0 1440 815" width="1440" height="815" xmlns="http://www.w3.org/2000/svg">
+<defs>
+      <marker id="arr_c3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <filter id="shd_c3c" x="-4%" y="-4%" width="108%" height="112%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>
+      </filter>
+    </defs>
+<rect x="310" y="25" width="810" height="755" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="326" y="49" font-size="13" font-weight="700" fill="#334155">Container Boundary: ITSM Core, Sync, Change &amp; SLA</text>
+<path d="M 260.0 200.0 L 305.0 200.0 L 305.0 305.0 L 350.0 305.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<path d="M 260.0 200.0 L 495.0 200.0 L 495.0 305.0 L 730.0 305.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<path d="M 260.0 200.0 L 305.0 200.0 L 305.0 490.0 L 350.0 490.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<path d="M 260.0 200.0 L 305.0 200.0 L 305.0 667.5 L 350.0 667.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<path d="M 260.0 480.0 L 305.0 480.0 L 305.0 130.0 L 350.0 130.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<path d="M 525.0 240.0 L 525.0 212.5 L 715.0 212.5 L 715.0 185.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)" marker-start="url(#arr_c3c)"/>
+<path d="M 525.0 425.0 L 525.0 305.0 L 715.0 305.0 L 715.0 185.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)" marker-start="url(#arr_c3c)"/>
+<path d="M 1080.0 130.0 L 1125.0 130.0 L 1125.0 167.5 L 1170.0 167.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<path d="M 1080.0 130.0 L 1125.0 130.0 L 1125.0 382.5 L 1170.0 382.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)" marker-start="url(#arr_c3c)"/>
+<path d="M 1080.0 490.0 L 1125.0 490.0 L 1125.0 597.5 L 1170.0 597.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<path d="M 1080.0 667.5 L 1125.0 667.5 L 1125.0 597.5 L 1170.0 597.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<path d="M 700.0 305.0 L 935.0 305.0 L 935.0 167.5 L 1170.0 167.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3c)"/>
+<g filter="url(#shd_c3c)">
+<rect x="35" y="140" width="225" height="120" rx="10" fill="#2B82C9" stroke="#1C5B8E" stroke-width="2"/>
+<text x="147.5" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Web Portal &amp; API Gateway</text>
+<text x="147.5" y="179" text-anchor="middle" font-size="10" font-weight="600" fill="#E0F2FE">[SPA + SSO / MFA]</text>
+<text x="147.5" y="195" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Màn hình Ticket Kanban, Change</text>
+<text x="147.5" y="208.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Calendar, Self-Service L1 &amp; Admin</text>
+<text x="147.5" y="222.0" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">13 P&amp;L</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="35" y="430" width="225" height="110" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="147.5" cy="432" rx="112.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="147.5" y="456" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Event Bus (Incoming Sync)</text>
+<text x="147.5" y="471" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[Kafka / Webhook]</text>
+<text x="147.5" y="487" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Sự kiện cập nhật từ ManageEngine,</text>
+<text x="147.5" y="500.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Jira &amp; lịch trực Scheduler</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="350" y="75" width="730" height="110" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="715.0" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">ManageEngine 2-Way Sync &amp; Anti-Loop Engine</text>
+<text x="715.0" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Critical Consistency Component]</text>
+<text x="715.0" y="130" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Field Source-of-Truth Matrix · Chặn Webhook Loop bằng X-Sync-Origin + Redis Key · Polling Reconciliation 5</text>
+<text x="715.0" y="143.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">phút · Optimistic Lock</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="350" y="240" width="350" height="130" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="525.0" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Ticket &amp; Activities Service</text>
+<text x="525.0" y="279" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="525.0" y="295" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">List/Thẻ/Kanban, Pick up, Assign, Merge/Duplicate,</text>
+<text x="525.0" y="308.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Tasks/Checklists, Reminders, Followers, Tags,</text>
+<text x="525.0" y="322.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Worklog &amp; Resolution</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="730" y="240" width="350" height="130" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="905.0" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Dynamic Form &amp; 13 P&amp;L Catalog</text>
+<text x="905.0" y="279" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="905.0" y="295" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Schema biểu mẫu động 13 nhóm P&amp;L, trường bắt buộc,</text>
+<text x="905.0" y="308.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">màu dòng Priority &amp; quy trình duyệt cấp tài khoản</text>
+<text x="905.0" y="322.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Technician</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="350" y="425" width="350" height="130" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="525.0" y="449" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Change &amp; CAB Manager</text>
+<text x="525.0" y="464" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="525.0" y="480" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Mẫu ANBM / JIRA Approved / Emergency, kiểm tra xung</text>
+<text x="525.0" y="493.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">đột lịch trên Calendar View, Rollback Checklist &amp;</text>
+<text x="525.0" y="507.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">đồng bộ duyệt CAB với Jira</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="730" y="425" width="350" height="130" rx="10" fill="#85BBF0" stroke="#3C7FC0" stroke-width="2"/>
+<text x="905.0" y="449" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">SLA, Scheduler &amp; 3rd Party Engine</text>
+<text x="905.0" y="464" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A5F">[Component]</text>
+<text x="905.0" y="480" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Theo dõi Due By realtime, đọc Mark Unavailability</text>
+<text x="905.0" y="493.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">gợi ý Reassign, nhắc định kỳ 3rd Party, Time</text>
+<text x="905.0" y="507.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Elapsed, Lý do quá hạn &amp; Daily Briefing</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="350" y="610" width="730" height="115" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="715.0" y="634" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Step-up Auth &amp; L1 Self-Service Gate</text>
+<text x="715.0" y="649" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Security Gate: Reset AD &amp; Đổi SĐT OTP]</text>
+<text x="715.0" y="665" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Bắt buộc xác minh danh tính ngoài băng (MFA / OTP xác thực) cho các yêu cầu L1 rủi ro cao trước khi phát sự</text>
+<text x="715.0" y="678.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">kiện kích hoạt Workflow &amp; Approval</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="1170" y="120" width="235" height="105" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1287.5" cy="122" rx="117.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1287.5" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">PostgreSQL &amp; Redis</text>
+<text x="1287.5" y="161" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[DB + Locks]</text>
+<text x="1287.5" y="177" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Ticket Mirror, Sync Watermark,</text>
+<text x="1287.5" y="190.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Dynamic Form, Change, SLA</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="1170" y="325" width="235" height="115" rx="10" fill="#00897B" stroke="#005B4F" stroke-width="2"/>
+<text x="1287.5" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Connector &amp; L1 Hub</text>
+<text x="1287.5" y="364" text-anchor="middle" font-size="10" font-weight="600" fill="#CCFBF1">[Container]</text>
+<text x="1287.5" y="380" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Ghi ngược ManageEngine (gắn</text>
+<text x="1287.5" y="393.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Origin-Tag) &amp; đồng bộ Jira</text>
+</g>
+<g filter="url(#shd_c3c)">
+<rect x="1170" y="550" width="235" height="105" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1287.5" cy="552" rx="117.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1287.5" y="576" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Event Bus &amp; Notification</text>
+<text x="1287.5" y="591" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[Kafka + WSS]</text>
+<text x="1287.5" y="607" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Kích hoạt Workflow, cảnh báo SLA &amp;</text>
+<text x="1287.5" y="620.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">đẩy Daily Briefing</text>
+</g>
+<rect x="255.5" y="243.0" width="99.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="256.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Ticket / Kanban</text>
+<rect x="454.2" y="243.0" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="495.0" y="256.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Admin 13 P&amp;L</text>
+<rect x="249.7" y="335.5" width="110.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="348.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Change / Calendar</text>
+<rect x="255.5" y="424.2" width="99.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="437.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">L1 Self-Service</text>
+<rect x="270.0" y="295.5" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="308.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">ME Webhook</text>
+<rect x="579.2" y="203.0" width="81.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="620.0" y="216.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sync 2 chiều</text>
+<rect x="582.1" y="295.5" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="620.0" y="308.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sync Change</text>
+<rect x="1072.6" y="139.2" width="104.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="152.6" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Watermark / Lock</text>
+<rect x="1069.7" y="246.8" width="110.6" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="260.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Origin-Tagged API</text>
+<rect x="1078.4" y="534.2" width="93.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="547.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">SLA / Briefing</text>
+<rect x="1063.9" y="623.0" width="122.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="636.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Verified L1 Trigger</text>
+<rect x="891.3" y="226.8" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="935.0" y="240.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">State / Tasks</text>
+</svg></div>
+    </section>
+    <section class="panel" id="sec-c3d">
+      <div class="panel-head">
+        <h2>LEVEL 3D — COMPONENT DIAGRAM: CONNECTOR &amp; L1 EXECUTION HUB</h2>
+        <p>Chống quá tải API (Circuit Breaker / Quota / DLQ), cấp phát Credential động từ Secret Vault &amp; tách tuyệt đối quyền Read-only vs Approved-Write</p>
+      </div>
+      <div class="svg-wrap"><svg class="c4-svg" viewBox="0 0 1440 790" width="1440" height="790" xmlns="http://www.w3.org/2000/svg">
+<defs>
+      <marker id="arr_c3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <filter id="shd_c3d" x="-4%" y="-4%" width="108%" height="112%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>
+      </filter>
+    </defs>
+<rect x="310" y="25" width="810" height="730" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="326" y="49" font-size="13" font-weight="700" fill="#334155">Container Boundary: Connector &amp; L1 Execution Hub</text>
+<path d="M 260.0 227.5 L 305.0 227.5 L 305.0 127.5 L 350.0 127.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 260.0 477.5 L 305.0 477.5 L 305.0 127.5 L 350.0 127.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 350.0 127.5 L 462.5 127.5 L 462.5 297.5 L 575.0 297.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 715.0 180.0 L 715.0 207.5 L 714.5 207.5 L 714.5 235.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 1080.0 127.5 L 967.5 127.5 L 967.5 297.5 L 855.0 297.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 715.0 180.0 L 715.0 300.0 L 525.0 300.0 L 525.0 420.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 715.0 180.0 L 715.0 300.0 L 905.0 300.0 L 905.0 420.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 525.0 545.0 L 525.0 572.5 L 715.0 572.5 L 715.0 600.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 462.5 360.0 L 462.5 480.0 L 715.0 480.0 L 715.0 600.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 1080.0 652.5 L 1125.0 652.5 L 1125.0 585.0 L 1170.0 585.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 575.0 297.5 L 872.5 297.5 L 872.5 155.0 L 1170.0 155.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)" marker-start="url(#arr_c3d)"/>
+<path d="M 1080.0 297.5 L 1125.0 297.5 L 1125.0 155.0 L 1170.0 155.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)" marker-start="url(#arr_c3d)"/>
+<path d="M 700.0 482.5 L 935.0 482.5 L 935.0 370.0 L 1170.0 370.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)"/>
+<path d="M 1080.0 482.5 L 1125.0 482.5 L 1125.0 370.0 L 1170.0 370.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c3d)" marker-start="url(#arr_c3d)"/>
+<g filter="url(#shd_c3d)">
+<rect x="35" y="170" width="225" height="115" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="147.5" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Workflow Engine &amp; ITSM Sync</text>
+<text x="147.5" y="209" text-anchor="middle" font-size="10" font-weight="600" fill="#E8F4FF">[Containers]</text>
+<text x="147.5" y="225" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Lệnh Action Nodes, ghi ngược</text>
+<text x="147.5" y="238.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">ManageEngine &amp; đồng bộ Jira</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="35" y="430" width="225" height="105" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="147.5" cy="432" rx="112.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="147.5" y="456" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Event Bus &amp; Retry Queue</text>
+<text x="147.5" y="471" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[Kafka / DLQ]</text>
+<text x="147.5" y="487" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Tác vụ bất đồng bộ, thông báo đa</text>
+<text x="147.5" y="500.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">kênh &amp; thử lại khi lỗi mạng</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="350" y="75" width="730" height="105" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="715.0" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Resilience, Rate Limit &amp; Outbound Audit Layer</text>
+<text x="715.0" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Cross-Cutting Reliability Gate]</text>
+<text x="715.0" y="130" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Circuit Breaker theo từng hệ thống · Exponential Backoff + DLQ · Quota Guard (ManageEngine Cloud) · Outbound</text>
+<text x="715.0" y="143.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Audit Log</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="350" y="235" width="225" height="125" rx="10" fill="#99F6E4" stroke="#00897B" stroke-width="2"/>
+<text x="462.5" y="259" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">ManageEngine Adapter</text>
+<text x="462.5" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">[2-Way REST/Webhook]</text>
+<text x="462.5" y="290" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Bơm header X-Sync-Origin, chuẩn</text>
+<text x="462.5" y="303.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">hóa payload</text>
+<text x="462.5" y="317.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Ticket/Change/Solutions</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="602" y="235" width="225" height="125" rx="10" fill="#99F6E4" stroke="#00897B" stroke-width="2"/>
+<text x="714.5" y="259" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">NewDMS Adapter</text>
+<text x="714.5" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">[Webhook + Read-only]</text>
+<text x="714.5" y="290" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Xác thực chữ ký Webhook, chuẩn</text>
+<text x="714.5" y="303.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">hóa NDP/VIN/LSC/WC, tra cứu</text>
+<text x="714.5" y="317.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Read-only</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="855" y="235" width="225" height="125" rx="10" fill="#99F6E4" stroke="#00897B" stroke-width="2"/>
+<text x="967.5" y="259" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Jira &amp; SAP AMS Adapter</text>
+<text x="967.5" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">[Jira 2-way · SAP Read-only]</text>
+<text x="967.5" y="290" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Đồng bộ Jira Issue/CAB 2 chiều;</text>
+<text x="967.5" y="303.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">SAP RFC/OData chỉ dùng quyền</text>
+<text x="967.5" y="317.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Read-only</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="350" y="420" width="350" height="125" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="525.0" y="444" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">L1 Identity &amp; HR Executor</text>
+<text x="525.0" y="459" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Approved-Write Only]</text>
+<text x="525.0" y="475" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Xác thực Signed Approval Token (chưa hết hạn) -&gt;</text>
+<text x="525.0" y="488.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Reset AD, OneDrive, Mail, License, HR</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="730" y="420" width="350" height="125" rx="10" fill="#99F6E4" stroke="#00897B" stroke-width="2"/>
+<text x="905.0" y="444" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Omnichannel Notification Adapter</text>
+<text x="905.0" y="459" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">[Email / Teams / SMS / WSS]</text>
+<text x="905.0" y="475" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Gửi Teams Adaptive Card duyệt 1-click, Email động,</text>
+<text x="905.0" y="488.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">SMS &amp; tôn trọng Do Not Disturb</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="350" y="600" width="730" height="105" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="715.0" y="624" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Dynamic Credential Broker (Zero Plaintext Secrets)</text>
+<text x="715.0" y="639" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[Security Component]</text>
+<text x="715.0" y="655" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Lấy token/key ngắn hạn từ Secret Vault theo từng Adapter · Tách biệt Service Account Read-only vs Write ·</text>
+<text x="715.0" y="668.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Auto-Rotation</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="1170" y="95" width="235" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="1287.5" y="119" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">ManageEngine · NewDMS · Jira</text>
+<text x="1287.5" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">· SAP</text>
+<text x="1287.5" y="149" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External Enterprise]</text>
+<text x="1287.5" y="165" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">API đích ITSM &amp; Nghiệp vụ VSF</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="1170" y="310" width="235" height="120" rx="10" fill="#64748B" stroke="#475569" stroke-width="2"/>
+<text x="1287.5" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">AD · M365 · HR · Teams /</text>
+<text x="1287.5" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Email</text>
+<text x="1287.5" y="364" text-anchor="middle" font-size="10" font-weight="600" fill="#E2E8F0">[External Identity &amp; Comms]</text>
+<text x="1287.5" y="380" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Hệ thống thực thi L1 &amp; kênh gửi</text>
+<text x="1287.5" y="393.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">thông báo</text>
+</g>
+<g filter="url(#shd_c3d)">
+<rect x="1170" y="525" width="235" height="120" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="1287.5" y="549" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Secret Vault &amp; KMS</text>
+<text x="1287.5" y="564" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[HashiCorp / Key Vault]</text>
+<text x="1287.5" y="580" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Lưu trữ tập trung API Keys,</text>
+<text x="1287.5" y="593.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Certificates &amp; Service Accounts</text>
+</g>
+<rect x="258.4" y="168.0" width="93.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="181.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Sync / Actions</text>
+<rect x="270.0" y="293.0" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="305.0" y="306.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Async Jobs</text>
+<rect x="434.5" y="203.0" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="462.5" y="216.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Guarded</text>
+<rect x="686.8" y="198.0" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="714.8" y="211.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Guarded</text>
+<rect x="939.5" y="203.0" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="967.5" y="216.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Guarded</text>
+<rect x="576.3" y="290.5" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="620.0" y="303.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Token Checked</text>
+<rect x="782.0" y="290.5" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="810.0" y="303.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Notify</text>
+<rect x="585.0" y="563.0" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="620.0" y="576.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Write Cred</text>
+<rect x="560.8" y="470.5" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="588.8" y="483.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">API Key</text>
+<rect x="1081.3" y="609.2" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="622.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Dynamic Fetch</text>
+<rect x="825.9" y="216.8" width="93.2" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="872.5" y="230.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">REST / Webhook</text>
+<rect x="1090.0" y="216.8" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="230.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Jira / SAP</text>
+<rect x="905.8" y="416.8" width="58.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="935.0" y="430.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">L1 Write</text>
+<rect x="1081.3" y="416.8" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1125.0" y="430.1" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Email / Teams</text>
+</svg></div>
+    </section>
+    <section class="panel" id="sec-c4">
+      <div class="panel-head">
+        <h2>LEVEL 4 — CORE DOMAIN MODEL &amp; HARDENED END-TO-END FLOW</h2>
+        <p>Bổ sung SyncStateWatermark (Anti-Loop) &amp; HumanFeedbackEvent · Luồng thực thi có Step-up MFA, Signed Approval Token, Auto-TTL OCR &amp; Immutable Audit</p>
+      </div>
+      <div class="svg-wrap"><svg class="c4-svg" viewBox="0 0 1460 920" width="1460" height="920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+      <marker id="arr_c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <filter id="shd_c4" x="-4%" y="-4%" width="108%" height="112%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.10"/>
+      </filter>
+    </defs>
+<rect x="30" y="25" width="1400" height="420" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="46" y="49" font-size="13" font-weight="700" fill="#334155">C4-A: Core Domain Model (Workflow · Guardrail · Approval Token · Sync Watermark · Human Feedback · Immutable Audit)</text>
+<rect x="30" y="480" width="1400" height="410" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="46" y="504" font-size="13" font-weight="700" fill="#334155">C4-B: Hardened End-to-End Runtime Pipeline (Anti-Loop -&gt; OCR TTL -&gt; PII -&gt; Step-up MFA + Approval vs Copilot + Feedback -&gt; Audit)</text>
+<path d="M 370.0 145.0 L 387.5 145.0 L 387.5 145.0 L 405.0 145.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 370.0 145.0 L 560.0 145.0 L 560.0 145.0 L 750.0 145.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 215.0 215.0 L 215.0 245.0 L 215.0 245.0 L 215.0 275.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 370.0 345.0 L 387.5 345.0 L 387.5 345.0 L 405.0 345.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 370.0 345.0 L 732.5 345.0 L 732.5 145.0 L 1095.0 145.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 370.0 345.0 L 560.0 345.0 L 560.0 345.0 L 750.0 345.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 370.0 345.0 L 732.5 345.0 L 732.5 345.0 L 1095.0 345.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 230.0 620.0 L 245.0 620.0 L 245.0 620.0 L 260.0 620.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 445.0 620.0 L 460.0 620.0 L 460.0 620.0 L 475.0 620.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 675.0 620.0 L 695.0 620.0 L 695.0 597.5 L 715.0 597.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 675.0 620.0 L 695.0 620.0 L 695.0 782.5 L 715.0 782.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 1040.0 597.5 L 1065.0 597.5 L 1065.0 687.5 L 1090.0 687.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<path d="M 1040.0 782.5 L 1065.0 782.5 L 1065.0 687.5 L 1090.0 687.5" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr_c4)"/>
+<g filter="url(#shd_c4)">
+<rect x="60" y="75" width="310" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="215.0" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">WorkflowDefinition</text>
+<text x="215.0" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#1E40AF">id · plScope · version · status · executionMode</text>
+<text x="215.0" y="130" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">dagSpec: JSON | +publish() · +rollback()</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="405" y="75" width="310" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="560.0" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">WorkflowNode</text>
+<text x="560.0" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#1E40AF">id · nodeType · config · retryMax · timeoutSec</text>
+<text x="560.0" y="130" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">TRIGGER | AI | CONTEXT | APPROVAL | ACTION</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="750" y="75" width="310" height="140" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="905.0" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">GuardrailPolicy</text>
+<text x="905.0" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">maskPii · blockedKeywords · minConfidence · stepUpMfa</text>
+<text x="905.0" y="130" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">+sanitize() · +blockSecrets()</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="1095" y="75" width="305" height="140" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="1247.5" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">SyncStateWatermark</text>
+<text x="1247.5" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">extTicketId · lastOriginTag · meUpdatedAt · versionLock</text>
+<text x="1247.5" y="130" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">+isLoopEvent() · +resolveConflict()</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="60" y="275" width="310" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="215.0" y="299" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">WorkflowRun</text>
+<text x="215.0" y="314" text-anchor="middle" font-size="10" font-weight="600" fill="#1E40AF">runId · ticketId · idempotencyKey · status · isDryRun</text>
+<text x="215.0" y="330" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">startedAt · finishedAt |</text>
+<text x="215.0" y="343.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">+rerunFromFailedNode()</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="405" y="275" width="310" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="560.0" y="299" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">ApprovalRequest</text>
+<text x="560.0" y="314" text-anchor="middle" font-size="10" font-weight="600" fill="#1E40AF">approvalId · level · decision · signedToken · expiresAt</text>
+<text x="560.0" y="330" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">+approve(actor) · +verifyToken() · +escalate()</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="750" y="275" width="310" height="140" rx="10" fill="#00897B" stroke="#005B4F" stroke-width="2"/>
+<text x="905.0" y="299" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">HumanFeedbackEvent</text>
+<text x="905.0" y="314" text-anchor="middle" font-size="10" font-weight="600" fill="#CCFBF1">feedbackId · targetType · aiPrediction · humanCorrection</text>
+<text x="905.0" y="330" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Cập nhật Prompt Registry, Confidence &amp; KB</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="1095" y="285" width="305" height="130" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1247.5" cy="287" rx="152.5" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1247.5" y="311" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">AuditEvent (Append-Only)</text>
+<text x="1247.5" y="326" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">eventId · actor · targetSystem · ticketId · timestamp</text>
+<text x="1247.5" y="342" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">beforeState -&gt; afterState (Immutable)</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="55" y="560" width="175" height="120" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+<text x="142.5" y="584" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">1. Trigger &amp;</text>
+<text x="142.5" y="599" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Anti-Loop</text>
+<text x="142.5" y="614" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">[Redis + Origin-Tag]</text>
+<text x="142.5" y="630" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Chặn Webhook Loop; lưu ảnh</text>
+<text x="142.5" y="643.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">lỗi vào Blob (Auto-TTL)</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="260" y="560" width="185" height="120" rx="10" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="352.5" y="584" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">2. Che PII &amp; Chặn OTP</text>
+<text x="352.5" y="599" text-anchor="middle" font-size="10" font-weight="600" fill="#FEE2E2">[PII Guardrail]</text>
+<text x="352.5" y="615" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Che SĐT/CCCD; chặn tuyệt</text>
+<text x="352.5" y="628.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">đối mật khẩu &amp; mã OTP</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="475" y="560" width="200" height="120" rx="10" fill="#6C5CE7" stroke="#4834D4" stroke-width="2"/>
+<text x="575.0" y="584" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">3. Private AI &amp; RAG</text>
+<text x="575.0" y="599" text-anchor="middle" font-size="10" font-weight="600" fill="#EDE9FE">[VNet LLM + Vector DB]</text>
+<text x="575.0" y="615" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">OCR, Parse VIN/NDP/Lỗi, chọn</text>
+<text x="575.0" y="628.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">13 P&amp;L &amp; chấm Confidence</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="715" y="530" width="325" height="135" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+<text x="877.5" y="554" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">4A. Nhánh L1 Tự động (Auto)</text>
+<text x="877.5" y="569" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">[Step-up MFA -&gt; Approval Signed Token]</text>
+<text x="877.5" y="585" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Xác minh MFA (Reset AD/OTP) -&gt; Duyệt 1-click -&gt;</text>
+<text x="877.5" y="598.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Vault lấy Cred -&gt; Gọi API AD/M365/HR &amp; đóng</text>
+<text x="877.5" y="612.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">ticket</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="715" y="715" width="325" height="135" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="877.5" y="739" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">4B. Nhánh L2/L3 (Copilot + Feedback)</text>
+<text x="877.5" y="754" text-anchor="middle" font-size="10" font-weight="600" fill="#92400E">[Sự cố phức tạp / Confidence thấp]</text>
+<text x="877.5" y="770" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Điền form + Gán Technician (Scheduler) -&gt;</text>
+<text x="877.5" y="783.5" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">Suggest Reply / Jira / Change Risk -&gt; Ghi</text>
+<text x="877.5" y="797.0" text-anchor="middle" font-size="10.8" fill="#0F172A" opacity="0.94">HumanFeedbackEvent khi Tech sửa</text>
+</g>
+<g filter="url(#shd_c4)">
+<rect x="1090" y="625" width="310" height="135" rx="8" fill="#263238" stroke="#102027" stroke-width="2"/>
+<ellipse cx="1245.0" cy="627" rx="155.0" ry="11" fill="#37474F" stroke="#102027" stroke-width="2"/>
+<text x="1245.0" y="651" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">5. Origin-Tagged Sync &amp; Audit</text>
+<text x="1245.0" y="666" text-anchor="middle" font-size="10" font-weight="600" fill="#CBD5E1">[ManageEngine + Immutable Audit + KB]</text>
+<text x="1245.0" y="682" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Đồng bộ ManageEngine kèm X-Sync-Origin, ghi</text>
+<text x="1245.0" y="695.5" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Append-Only Audit, sinh bài KB nháp &amp; báo</text>
+<text x="1245.0" y="709.0" text-anchor="middle" font-size="10.8" fill="#FFFFFF" opacity="0.94">Realtime (DND)</text>
+</g>
+<rect x="343.8" y="135.5" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="387.5" y="148.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">1..* contains</text>
+<rect x="525.0" y="135.5" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="560.0" y="148.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">1 enforces</text>
+<rect x="177.1" y="235.5" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="215.0" y="248.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">0..* spawns</text>
+<rect x="352.5" y="335.5" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="387.5" y="348.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">0..* token</text>
+<rect x="703.3" y="235.5" width="58.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="732.5" y="248.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">1 guards</text>
+<rect x="522.1" y="335.5" width="75.8" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="560.0" y="348.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">0..* learns</text>
+<rect x="697.5" y="335.5" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="732.5" y="348.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">1..* emits</text>
+<rect x="210.0" y="610.5" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="245.0" y="623.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Idempotent</text>
+<rect x="425.0" y="610.5" width="70.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="460.0" y="623.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Masked PII</text>
+<rect x="667.0" y="599.2" width="56.0" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="695.0" y="612.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">L1 Auto</text>
+<rect x="651.3" y="691.8" width="87.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="695.0" y="705.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">L2/L3 Copilot</text>
+<rect x="1035.8" y="633.0" width="58.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1065.0" y="646.3" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Executed</text>
+<rect x="1035.8" y="725.5" width="58.4" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1065.0" y="738.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1E293B">Assisted</text>
+</svg></div>
+    </section></main>
+</body>
+</html>
