@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_dashboard/")({
-  component: DashboardIndexRoute,
-});
+import { OverviewPage } from "@/feature/reports";
 
-function DashboardIndexRoute() {
-  return null;
-}
+export const Route = createFileRoute("/_dashboard/")({
+  component: OverviewPage,
+  staticData: { breadcrumb: "Tổng quan" },
+});

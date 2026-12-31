@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_dashboard/assigned")({
-  component: AssignedTicketsRoute,
-});
+import { MyWorkPage } from "@/feature/my-work";
 
-function AssignedTicketsRoute() {
-  return null;
-}
+export const Route = createFileRoute("/_dashboard/assigned")({
+  component: MyWorkPage,
+  staticData: { breadcrumb: "Việc của tôi" },
+});

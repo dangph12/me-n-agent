@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_dashboard/settings")({
-  component: SettingsRoute,
-});
+import { SettingsPage } from "@/feature/settings";
 
-function SettingsRoute() {
-  return null;
-}
+export const Route = createFileRoute("/_dashboard/settings")({
+  component: SettingsPage,
+  staticData: { breadcrumb: "Cài đặt" },
+});

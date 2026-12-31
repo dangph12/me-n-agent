@@ -28,21 +28,23 @@ Thay vì chỉ quản lý hàng đợi ticket thủ công hoặc dùng một cha
 
 - **Đã xác nhận:**
   - Nền tảng web desktop-first (`frontend/`: React 19, TypeScript, Mantine v9, TanStack Router, TanStack Query, Zustand, Vite 8, kiến trúc feature-modular dưới `src/feature/`).
-  - Khung điều hướng hiện có gồm topbar, sidebar bên trái có thể thu gọn/mở rộng và vùng làm việc chính để trống cho các màn hình nghiệp vụ tiếp theo.
+  - Bản demo giao diện chạy trên API giả lập trong trình duyệt, gồm: Tổng quan, quản lý ticket (bảng, thẻ, Kanban, chi tiết, form), quản lý AI Agent, lịch sử lượt chạy, Workflow Designer, Báo cáo và Cài đặt.
+  - Ba chế độ phối hợp người và agent: đề xuất, tự động, chờ người duyệt. Agent không đóng hay hủy ticket và không ghi đè trường người dùng đã sửa.
   - Toàn bộ nội dung hiển thị cho người dùng bằng tiếng Việt.
 - **Chưa chốt (quyết định mở cho các bước sau):**
-  - Danh sách chi tiết các agent chuyên biệt và quy trình phối hợp giữa người với agent.
+  - Danh sách agent chính thức; các agent trong bản demo là đề xuất.
   - Mô hình phân quyền người dùng (ví dụ: Admin, trưởng nhóm, kỹ thuật viên).
-  - Hợp đồng API và schema dữ liệu từ `backend/`.
+  - Hợp đồng API và schema dữ liệu từ `backend/`; đề xuất hiện tại nằm ở `docs/MOCK_API.md` và `docs/DATA_MODEL.md`.
 
 ## Brand Commitments
 
-- Tên hiển thị hiện tại trên giao diện: **Hệ thống Ticket**.
+- Tên hiển thị hiện tại trên giao diện: **ManageEngine & Agent Workflow**.
 - Ràng buộc nhận diện trực quan đã chốt từ người dùng: bảng màu monotone xám kiểu Apple, bề mặt phẳng dùng viền mảnh không dùng `box-shadow` hay shadow màu, giữ nguyên màu trạng thái ngữ nghĩa xanh lá cho thành công/đúng và đỏ cho lỗi.
 
 ## Evidence on Hand
 
-- Hiện chỉ có khung shell giao diện (`frontend/src/feature/dashboard/`) và danh sách mục điều hướng mẫu trên sidebar (`Hộp thư đến`, `Tất cả ticket`, `Được giao cho tôi`, `Đã xử lý`, `Báo cáo`, `Cài đặt`).
+- Các mục điều hướng: `Tổng quan`, `Tất cả ticket`, `Việc của tôi`, `Đã xử lý`, `AI Agent`, `Báo cáo`, `Cài đặt`.
+- Dữ liệu trong bản demo là dữ liệu mẫu tự tạo (`frontend/src/mocks/`), không phải số liệu vận hành.
 - Chưa có dữ liệu ticket thực, số liệu SLA, tài liệu vận hành hay tài sản thương hiệu/logo chính thức — không được tự bịa số liệu hoặc khách hàng giả làm bằng chứng.
 
 ## Product Principles

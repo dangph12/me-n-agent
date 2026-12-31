@@ -17,10 +17,15 @@
   --success-foreground: #ffffff;
   --destructive: #e02a20;
   --destructive-foreground: #ffffff;
+  --critical: #c41e15;
+  --switch-on: #2c2c2e;
+
+  --chart-main: #48484a;
+  --chart-soft: #98989d;
 
   --topbar-height: 56px;
-  --sidebar-width: 264px;
-  --sidebar-collapsed-width: 77px;
+  --sidebar-width: 232px;
+  --sidebar-collapsed-width: 65px;
 }
 
 :root[data-mantine-color-scheme="dark"] {
@@ -38,6 +43,11 @@
   --success-foreground: #0b1f10;
   --destructive: #ff453a;
   --destructive-foreground: #ffffff;
+  --critical: #c41e15;
+  --switch-on: #7c7c82;
+
+  --chart-main: #d2d2d7;
+  --chart-soft: #7c7c82;
 }
 
 ::selection {

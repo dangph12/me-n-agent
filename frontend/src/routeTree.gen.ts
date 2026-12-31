@@ -11,11 +11,24 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index'
+import { Route as DashboardAgentsRouteImport } from './routes/_dashboard/agents'
 import { Route as DashboardAssignedRouteImport } from './routes/_dashboard/assigned'
 import { Route as DashboardReportsRouteImport } from './routes/_dashboard/reports'
 import { Route as DashboardResolvedRouteImport } from './routes/_dashboard/resolved'
 import { Route as DashboardSettingsRouteImport } from './routes/_dashboard/settings'
 import { Route as DashboardTicketsRouteImport } from './routes/_dashboard/tickets'
+import { Route as DashboardAgentsIndexRouteImport } from './routes/_dashboard/agents/index'
+import { Route as DashboardAgentsAgentIdRouteImport } from './routes/_dashboard/agents/$agentId'
+import { Route as DashboardAgentsActivityRouteImport } from './routes/_dashboard/agents/activity'
+import { Route as DashboardAgentsCreateRouteImport } from './routes/_dashboard/agents/create'
+import { Route as DashboardAgentsRunsRouteImport } from './routes/_dashboard/agents/runs'
+import { Route as DashboardAgentsWorkflowsRouteImport } from './routes/_dashboard/agents/workflows'
+import { Route as DashboardTicketsIndexRouteImport } from './routes/_dashboard/tickets/index'
+import { Route as DashboardTicketsTicketIdRouteImport } from './routes/_dashboard/tickets/$ticketId'
+import { Route as DashboardTicketsCreateRouteImport } from './routes/_dashboard/tickets/create'
+import { Route as DashboardAgentsWorkflowsIndexRouteImport } from './routes/_dashboard/agents/workflows/index'
+import { Route as DashboardAgentsWorkflowsWorkflowIdRouteImport } from './routes/_dashboard/agents/workflows/$workflowId'
+import { Route as DashboardTicketsTicketIdEditRouteImport } from './routes/_dashboard/tickets/$ticketId_.edit'
 
 const DashboardRoute = DashboardRouteImport.update({
   id: '/_dashboard',
@@ -24,6 +37,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAgentsRoute = DashboardAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardAssignedRoute = DashboardAssignedRouteImport.update({
@@ -51,48 +69,196 @@ const DashboardTicketsRoute = DashboardTicketsRouteImport.update({
   path: '/tickets',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardAgentsIndexRoute = DashboardAgentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardAgentsRoute,
+} as any)
+const DashboardAgentsAgentIdRoute = DashboardAgentsAgentIdRouteImport.update({
+  id: '/$agentId',
+  path: '/$agentId',
+  getParentRoute: () => DashboardAgentsRoute,
+} as any)
+const DashboardAgentsActivityRoute = DashboardAgentsActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => DashboardAgentsRoute,
+} as any)
+const DashboardAgentsCreateRoute = DashboardAgentsCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => DashboardAgentsRoute,
+} as any)
+const DashboardAgentsRunsRoute = DashboardAgentsRunsRouteImport.update({
+  id: '/runs',
+  path: '/runs',
+  getParentRoute: () => DashboardAgentsRoute,
+} as any)
+const DashboardAgentsWorkflowsRoute =
+  DashboardAgentsWorkflowsRouteImport.update({
+    id: '/workflows',
+    path: '/workflows',
+    getParentRoute: () => DashboardAgentsRoute,
+  } as any)
+const DashboardTicketsIndexRoute = DashboardTicketsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardTicketsRoute,
+} as any)
+const DashboardTicketsTicketIdRoute =
+  DashboardTicketsTicketIdRouteImport.update({
+    id: '/$ticketId',
+    path: '/$ticketId',
+    getParentRoute: () => DashboardTicketsRoute,
+  } as any)
+const DashboardTicketsCreateRoute = DashboardTicketsCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => DashboardTicketsRoute,
+} as any)
+const DashboardAgentsWorkflowsIndexRoute =
+  DashboardAgentsWorkflowsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => DashboardAgentsWorkflowsRoute,
+  } as any)
+const DashboardAgentsWorkflowsWorkflowIdRoute =
+  DashboardAgentsWorkflowsWorkflowIdRouteImport.update({
+    id: '/$workflowId',
+    path: '/$workflowId',
+    getParentRoute: () => DashboardAgentsWorkflowsRoute,
+  } as any)
+const DashboardTicketsTicketIdEditRoute =
+  DashboardTicketsTicketIdEditRouteImport.update({
+    id: '/$ticketId_/edit',
+    path: '/$ticketId/edit',
+    getParentRoute: () => DashboardTicketsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
+  '/agents': typeof DashboardAgentsRouteWithChildren
   '/assigned': typeof DashboardAssignedRoute
   '/reports': typeof DashboardReportsRoute
   '/resolved': typeof DashboardResolvedRoute
   '/settings': typeof DashboardSettingsRoute
-  '/tickets': typeof DashboardTicketsRoute
+  '/tickets': typeof DashboardTicketsRouteWithChildren
+  '/agents/$agentId': typeof DashboardAgentsAgentIdRoute
+  '/agents/activity': typeof DashboardAgentsActivityRoute
+  '/agents/create': typeof DashboardAgentsCreateRoute
+  '/agents/runs': typeof DashboardAgentsRunsRoute
+  '/agents/workflows': typeof DashboardAgentsWorkflowsRouteWithChildren
+  '/tickets/$ticketId': typeof DashboardTicketsTicketIdRoute
+  '/tickets/create': typeof DashboardTicketsCreateRoute
+  '/agents/': typeof DashboardAgentsIndexRoute
+  '/tickets/': typeof DashboardTicketsIndexRoute
+  '/agents/workflows/$workflowId': typeof DashboardAgentsWorkflowsWorkflowIdRoute
+  '/tickets/$ticketId/edit': typeof DashboardTicketsTicketIdEditRoute
+  '/agents/workflows/': typeof DashboardAgentsWorkflowsIndexRoute
 }
 export interface FileRoutesByTo {
   '/assigned': typeof DashboardAssignedRoute
   '/reports': typeof DashboardReportsRoute
   '/resolved': typeof DashboardResolvedRoute
   '/settings': typeof DashboardSettingsRoute
-  '/tickets': typeof DashboardTicketsRoute
   '/': typeof DashboardIndexRoute
+  '/agents/$agentId': typeof DashboardAgentsAgentIdRoute
+  '/agents/activity': typeof DashboardAgentsActivityRoute
+  '/agents/create': typeof DashboardAgentsCreateRoute
+  '/agents/runs': typeof DashboardAgentsRunsRoute
+  '/tickets/$ticketId': typeof DashboardTicketsTicketIdRoute
+  '/tickets/create': typeof DashboardTicketsCreateRoute
+  '/agents': typeof DashboardAgentsIndexRoute
+  '/tickets': typeof DashboardTicketsIndexRoute
+  '/agents/workflows/$workflowId': typeof DashboardAgentsWorkflowsWorkflowIdRoute
+  '/tickets/$ticketId/edit': typeof DashboardTicketsTicketIdEditRoute
+  '/agents/workflows': typeof DashboardAgentsWorkflowsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_dashboard': typeof DashboardRouteWithChildren
+  '/_dashboard/agents': typeof DashboardAgentsRouteWithChildren
   '/_dashboard/assigned': typeof DashboardAssignedRoute
   '/_dashboard/reports': typeof DashboardReportsRoute
   '/_dashboard/resolved': typeof DashboardResolvedRoute
   '/_dashboard/settings': typeof DashboardSettingsRoute
-  '/_dashboard/tickets': typeof DashboardTicketsRoute
+  '/_dashboard/tickets': typeof DashboardTicketsRouteWithChildren
   '/_dashboard/': typeof DashboardIndexRoute
+  '/_dashboard/agents/$agentId': typeof DashboardAgentsAgentIdRoute
+  '/_dashboard/agents/activity': typeof DashboardAgentsActivityRoute
+  '/_dashboard/agents/create': typeof DashboardAgentsCreateRoute
+  '/_dashboard/agents/runs': typeof DashboardAgentsRunsRoute
+  '/_dashboard/agents/workflows': typeof DashboardAgentsWorkflowsRouteWithChildren
+  '/_dashboard/tickets/$ticketId': typeof DashboardTicketsTicketIdRoute
+  '/_dashboard/tickets/create': typeof DashboardTicketsCreateRoute
+  '/_dashboard/agents/': typeof DashboardAgentsIndexRoute
+  '/_dashboard/tickets/': typeof DashboardTicketsIndexRoute
+  '/_dashboard/agents/workflows/$workflowId': typeof DashboardAgentsWorkflowsWorkflowIdRoute
+  '/_dashboard/tickets/$ticketId_/edit': typeof DashboardTicketsTicketIdEditRoute
+  '/_dashboard/agents/workflows/': typeof DashboardAgentsWorkflowsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/assigned' | '/reports' | '/resolved' | '/settings' | '/tickets'
+    | '/'
+    | '/agents'
+    | '/assigned'
+    | '/reports'
+    | '/resolved'
+    | '/settings'
+    | '/tickets'
+    | '/agents/$agentId'
+    | '/agents/activity'
+    | '/agents/create'
+    | '/agents/runs'
+    | '/agents/workflows'
+    | '/tickets/$ticketId'
+    | '/tickets/create'
+    | '/agents/'
+    | '/tickets/'
+    | '/agents/workflows/$workflowId'
+    | '/tickets/$ticketId/edit'
+    | '/agents/workflows/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/assigned' | '/reports' | '/resolved' | '/settings' | '/tickets' | '/'
+  to:
+    | '/assigned'
+    | '/reports'
+    | '/resolved'
+    | '/settings'
+    | '/'
+    | '/agents/$agentId'
+    | '/agents/activity'
+    | '/agents/create'
+    | '/agents/runs'
+    | '/tickets/$ticketId'
+    | '/tickets/create'
+    | '/agents'
+    | '/tickets'
+    | '/agents/workflows/$workflowId'
+    | '/tickets/$ticketId/edit'
+    | '/agents/workflows'
   id:
     | '__root__'
     | '/_dashboard'
+    | '/_dashboard/agents'
     | '/_dashboard/assigned'
     | '/_dashboard/reports'
     | '/_dashboard/resolved'
     | '/_dashboard/settings'
     | '/_dashboard/tickets'
     | '/_dashboard/'
+    | '/_dashboard/agents/$agentId'
+    | '/_dashboard/agents/activity'
+    | '/_dashboard/agents/create'
+    | '/_dashboard/agents/runs'
+    | '/_dashboard/agents/workflows'
+    | '/_dashboard/tickets/$ticketId'
+    | '/_dashboard/tickets/create'
+    | '/_dashboard/agents/'
+    | '/_dashboard/tickets/'
+    | '/_dashboard/agents/workflows/$workflowId'
+    | '/_dashboard/tickets/$ticketId_/edit'
+    | '/_dashboard/agents/workflows/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -113,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/agents': {
+      id: '/_dashboard/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof DashboardAgentsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/assigned': {
@@ -150,24 +323,166 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardTicketsRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/agents/': {
+      id: '/_dashboard/agents/'
+      path: '/'
+      fullPath: '/agents/'
+      preLoaderRoute: typeof DashboardAgentsIndexRouteImport
+      parentRoute: typeof DashboardAgentsRoute
+    }
+    '/_dashboard/agents/$agentId': {
+      id: '/_dashboard/agents/$agentId'
+      path: '/$agentId'
+      fullPath: '/agents/$agentId'
+      preLoaderRoute: typeof DashboardAgentsAgentIdRouteImport
+      parentRoute: typeof DashboardAgentsRoute
+    }
+    '/_dashboard/agents/activity': {
+      id: '/_dashboard/agents/activity'
+      path: '/activity'
+      fullPath: '/agents/activity'
+      preLoaderRoute: typeof DashboardAgentsActivityRouteImport
+      parentRoute: typeof DashboardAgentsRoute
+    }
+    '/_dashboard/agents/create': {
+      id: '/_dashboard/agents/create'
+      path: '/create'
+      fullPath: '/agents/create'
+      preLoaderRoute: typeof DashboardAgentsCreateRouteImport
+      parentRoute: typeof DashboardAgentsRoute
+    }
+    '/_dashboard/agents/runs': {
+      id: '/_dashboard/agents/runs'
+      path: '/runs'
+      fullPath: '/agents/runs'
+      preLoaderRoute: typeof DashboardAgentsRunsRouteImport
+      parentRoute: typeof DashboardAgentsRoute
+    }
+    '/_dashboard/agents/workflows': {
+      id: '/_dashboard/agents/workflows'
+      path: '/workflows'
+      fullPath: '/agents/workflows'
+      preLoaderRoute: typeof DashboardAgentsWorkflowsRouteImport
+      parentRoute: typeof DashboardAgentsRoute
+    }
+    '/_dashboard/tickets/': {
+      id: '/_dashboard/tickets/'
+      path: '/'
+      fullPath: '/tickets/'
+      preLoaderRoute: typeof DashboardTicketsIndexRouteImport
+      parentRoute: typeof DashboardTicketsRoute
+    }
+    '/_dashboard/tickets/$ticketId': {
+      id: '/_dashboard/tickets/$ticketId'
+      path: '/$ticketId'
+      fullPath: '/tickets/$ticketId'
+      preLoaderRoute: typeof DashboardTicketsTicketIdRouteImport
+      parentRoute: typeof DashboardTicketsRoute
+    }
+    '/_dashboard/tickets/create': {
+      id: '/_dashboard/tickets/create'
+      path: '/create'
+      fullPath: '/tickets/create'
+      preLoaderRoute: typeof DashboardTicketsCreateRouteImport
+      parentRoute: typeof DashboardTicketsRoute
+    }
+    '/_dashboard/agents/workflows/': {
+      id: '/_dashboard/agents/workflows/'
+      path: '/'
+      fullPath: '/agents/workflows/'
+      preLoaderRoute: typeof DashboardAgentsWorkflowsIndexRouteImport
+      parentRoute: typeof DashboardAgentsWorkflowsRoute
+    }
+    '/_dashboard/agents/workflows/$workflowId': {
+      id: '/_dashboard/agents/workflows/$workflowId'
+      path: '/$workflowId'
+      fullPath: '/agents/workflows/$workflowId'
+      preLoaderRoute: typeof DashboardAgentsWorkflowsWorkflowIdRouteImport
+      parentRoute: typeof DashboardAgentsWorkflowsRoute
+    }
+    '/_dashboard/tickets/$ticketId_/edit': {
+      id: '/_dashboard/tickets/$ticketId_/edit'
+      path: '/$ticketId/edit'
+      fullPath: '/tickets/$ticketId/edit'
+      preLoaderRoute: typeof DashboardTicketsTicketIdEditRouteImport
+      parentRoute: typeof DashboardTicketsRoute
+    }
   }
 }
 
+interface DashboardAgentsWorkflowsRouteChildren {
+  DashboardAgentsWorkflowsWorkflowIdRoute: typeof DashboardAgentsWorkflowsWorkflowIdRoute
+  DashboardAgentsWorkflowsIndexRoute: typeof DashboardAgentsWorkflowsIndexRoute
+}
+
+const DashboardAgentsWorkflowsRouteChildren: DashboardAgentsWorkflowsRouteChildren =
+  {
+    DashboardAgentsWorkflowsWorkflowIdRoute:
+      DashboardAgentsWorkflowsWorkflowIdRoute,
+    DashboardAgentsWorkflowsIndexRoute: DashboardAgentsWorkflowsIndexRoute,
+  }
+
+const DashboardAgentsWorkflowsRouteWithChildren =
+  DashboardAgentsWorkflowsRoute._addFileChildren(
+    DashboardAgentsWorkflowsRouteChildren,
+  )
+
+interface DashboardAgentsRouteChildren {
+  DashboardAgentsAgentIdRoute: typeof DashboardAgentsAgentIdRoute
+  DashboardAgentsActivityRoute: typeof DashboardAgentsActivityRoute
+  DashboardAgentsCreateRoute: typeof DashboardAgentsCreateRoute
+  DashboardAgentsRunsRoute: typeof DashboardAgentsRunsRoute
+  DashboardAgentsWorkflowsRoute: typeof DashboardAgentsWorkflowsRouteWithChildren
+  DashboardAgentsIndexRoute: typeof DashboardAgentsIndexRoute
+}
+
+const DashboardAgentsRouteChildren: DashboardAgentsRouteChildren = {
+  DashboardAgentsAgentIdRoute: DashboardAgentsAgentIdRoute,
+  DashboardAgentsActivityRoute: DashboardAgentsActivityRoute,
+  DashboardAgentsCreateRoute: DashboardAgentsCreateRoute,
+  DashboardAgentsRunsRoute: DashboardAgentsRunsRoute,
+  DashboardAgentsWorkflowsRoute: DashboardAgentsWorkflowsRouteWithChildren,
+  DashboardAgentsIndexRoute: DashboardAgentsIndexRoute,
+}
+
+const DashboardAgentsRouteWithChildren = DashboardAgentsRoute._addFileChildren(
+  DashboardAgentsRouteChildren,
+)
+
+interface DashboardTicketsRouteChildren {
+  DashboardTicketsTicketIdRoute: typeof DashboardTicketsTicketIdRoute
+  DashboardTicketsCreateRoute: typeof DashboardTicketsCreateRoute
+  DashboardTicketsIndexRoute: typeof DashboardTicketsIndexRoute
+  DashboardTicketsTicketIdEditRoute: typeof DashboardTicketsTicketIdEditRoute
+}
+
+const DashboardTicketsRouteChildren: DashboardTicketsRouteChildren = {
+  DashboardTicketsTicketIdRoute: DashboardTicketsTicketIdRoute,
+  DashboardTicketsCreateRoute: DashboardTicketsCreateRoute,
+  DashboardTicketsIndexRoute: DashboardTicketsIndexRoute,
+  DashboardTicketsTicketIdEditRoute: DashboardTicketsTicketIdEditRoute,
+}
+
+const DashboardTicketsRouteWithChildren =
+  DashboardTicketsRoute._addFileChildren(DashboardTicketsRouteChildren)
+
 interface DashboardRouteChildren {
+  DashboardAgentsRoute: typeof DashboardAgentsRouteWithChildren
   DashboardAssignedRoute: typeof DashboardAssignedRoute
   DashboardReportsRoute: typeof DashboardReportsRoute
   DashboardResolvedRoute: typeof DashboardResolvedRoute
   DashboardSettingsRoute: typeof DashboardSettingsRoute
-  DashboardTicketsRoute: typeof DashboardTicketsRoute
+  DashboardTicketsRoute: typeof DashboardTicketsRouteWithChildren
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardAgentsRoute: DashboardAgentsRouteWithChildren,
   DashboardAssignedRoute: DashboardAssignedRoute,
   DashboardReportsRoute: DashboardReportsRoute,
   DashboardResolvedRoute: DashboardResolvedRoute,
   DashboardSettingsRoute: DashboardSettingsRoute,
-  DashboardTicketsRoute: DashboardTicketsRoute,
+  DashboardTicketsRoute: DashboardTicketsRouteWithChildren,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 

@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_dashboard/reports")({
-  component: ReportsRoute,
-});
+import { ReportsPage } from "@/feature/reports";
 
-function ReportsRoute() {
-  return null;
-}
+export const Route = createFileRoute("/_dashboard/reports")({
+  component: ReportsPage,
+  staticData: { breadcrumb: "Báo cáo" },
+});

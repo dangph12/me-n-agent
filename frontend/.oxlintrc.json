@@ -25,7 +25,7 @@
       }
     },
     {
-      "files": ["src/routes/**/*.tsx"],
+      "files": ["src/routes/**/*.tsx", "src/test/**/*.tsx"],
       "rules": {
         "react/only-export-components": "off"
       }
