@@ -1,168 +1,174 @@
-# Định hướng Kiến trúc (C4) & Cấu trúc Mã nguồn
+# Sơ đồ C4
 
-Tài liệu này chốt **định hướng kiến trúc tổng thể** theo phương án **Agent-Centric Phased (tự chủ hoàn toàn, không dùng workflow engine ngoài)** cùng sơ đồ **C4 (Level 1 → Level 3)** và cấu trúc mã nguồn gợi ý.
+Sơ đồ kiến trúc theo mô hình **C4 (Level 1 → Level 3)** và luồng gọi tool. Định hướng, ranh giới bắt buộc, cấu trúc mã nguồn và các quyết định nằm ở [code-structure.md](./code-structure.md).
 
-> **Lưu ý cho Agent phát triển UI/UX:** Tài liệu này chỉ cố định **hướng kiến trúc và các ranh giới an toàn cốt lõi**, không khóa cứng bố cục màn hình hay luồng tương tác chi tiết — hãy tự do đề xuất và sáng tạo trải nghiệm UI/UX tốt nhất bám theo [PRODUCT.md](../PRODUCT.md), [functional-requirement.md](./functional-requirement.md) và [frontend/AGENTS.md](../frontend/AGENTS.md).
-
----
-
-## 1. Định hướng Kiến trúc Cốt lõi (Agent-Centric Phased)
-
-1. **Tự chủ AI Orchestrator (không dùng engine ngoài):** Toàn bộ điều phối AI nằm trong hệ thống nội bộ để đảm bảo đồng nhất phân quyền (RBAC), phân vùng đa đơn vị, Kill Switch tức thì và Audit Log bất biến.
-2. **Mô hình cấu hình theo Agent (5 khối declarative JSON):** Thay vì xây ngay Visual Flow Canvas nặng từ đầu, mỗi Agent được tổ chức gọn theo 5 khối:
-   - **Instructions & Guardrails:** Vai trò, phạm vi đơn vị, chế độ gợi ý (`Copilot`) hoặc tự chạy (`Auto`), ngưỡng tin cậy, PII masking, hạn mức token.
-   - **Triggers:** Sự kiện kích hoạt (ticket mới, đổi trạng thái, email, chat, webhook, lịch định kỳ).
-   - **Knowledge (RAG):** Nguồn KB gắn cho Agent, lọc quyền trước theo đơn vị và đối tượng xem.
-   - **Tools / Actions:** Công cụ nội bộ & tầng Connector tích hợp ngoài (AD/Entra ID, M365, Jira, ERP/DMS, HR) có rào chắn 3 mức (`Tự động chạy` / `Bắt buộc chờ duyệt` / `Cấm thực thi`).
-   - **Topics:** Kịch bản có cấu trúc dạng JSON cho quy trình bắt buộc — chạy được ngay bằng giao diện cấu hình nhẹ và sẵn sàng gắn **Visual Canvas** ở giai đoạn mở rộng mà không phải viết lại backend.
-3. **Điều phối lai (Hybrid Orchestration):** Kết hợp **Generative Orchestration** (LLM tự phối hợp Knowledge + Tools cho các ca linh hoạt) với **Deterministic Topics** (kịch bản cứng cho quy trình cần kiểm soát chặt), kèm **Test Pane & Activity Trace** để kiểm thử và quan sát từng bước.
-4. **Tách bạch LLM và Luật cứng:**
-   - **LLM:** Hiểu ý định, phân loại, trích xuất, tóm tắt, soạn nháp và chọn Knowledge/Tool trong phạm vi được cấp.
-   - **Luật cứng (Core API):** RBAC, cô lập đơn vị, Pre-save Checks, State Machine, SLA/OLA, rào chắn tool 3 mức, idempotency, khóa lạc quan (optimistic locking) và Audit Log bất biến.
-5. **An toàn & Dự phòng khi tắt AI:**
-   - AI chạy dưới **AI Service Account** riêng, không dùng chung quyền Admin/Technician.
-   - **Kill Switch 3 cấp** (từng Tool / từng Agent / toàn bộ AI), kiểm tra trước mỗi lần gọi LLM và tool, và **Fallback** (Cloud LLM ↔ Local LLM); khi AI tắt, hệ thống chuyển mượt về chế độ thủ công (Portal/Chat hiện chọn danh mục bắt buộc, ẩn tiện ích Copilot).
+Cập nhật file này khi thêm, bỏ hoặc tách một container hay module.
 
 ---
 
-## 2. C4 Level 1 — System Context
+## 1. C4 Level 1 — System Context
 
 ```mermaid
-flowchart TB
-    subgraph Users["Người dùng"]
-        REQ["Người yêu cầu (Requester)"]
-        TECH["Kỹ thuật viên (L1/L2/L3)"]
-        LEAD["Trưởng nhóm / Approver"]
-        ADMIN["Admin / Service Owner / KB Manager"]
-    end
+C4Context
+    title Level 1 - System Context
 
-    SYS["Hệ thống Ticket & AI Agent"]
+    Boundary(users, "Người dùng", "") {
+        Person(req, "Requester")
+        Person(tech, "Kỹ thuật viên")
+        Person(lead, "Trưởng nhóm / Approver")
+        Person(admin, "Quản trị")
+    }
 
-    subgraph Ext["Hệ thống bên ngoài"]
-        IDP["AD / Entra ID"]
-        MAIL["Email Server"]
-        CHAT["MS Teams"]
-        MON["Monitoring Systems"]
-        LLM["Mô hình AI"]
-        CONN["Ứng dụng doanh nghiệp"]
-    end
+    Boundary(platform, "Hệ thống & dịch vụ kết nối", "") {
+        System_Ext(mon, "Monitoring")
+        System(sys, "Hệ thống Ticket & AI Agent")
+        System_Ext(llm, "Mô hình AI")
+    }
 
-    REQ --> SYS
-    TECH --> SYS
-    LEAD --> SYS
-    ADMIN --> SYS
+    Boundary(external, "Hệ thống bên ngoài", "") {
+        System_Ext(idp, "AD / Entra ID")
+        System_Ext(mail, "Email Server")
+        System_Ext(chat, "MS Teams")
+        System_Ext(conn, "Ứng dụng doanh nghiệp")
+    }
 
-    SYS <-->|"SSO, đồng bộ tổ chức, tool cấp quyền"| IDP
-    SYS <-->|"Email 2 chiều"| MAIL
-    SYS <-->|"ChatOps & phê duyệt"| CHAT
-    MON -->|"Webhook ký HMAC"| SYS
-    SYS -->|"Prompt đã che PII"| LLM
-    SYS <-->|"Tool có rào chắn"| CONN
+    Rel(req, sys, "")
+    Rel(tech, sys, "")
+    Rel(lead, sys, "")
+    Rel(admin, sys, "")
+    Rel(mon, sys, "Webhook")
+    Rel(sys, llm, "Đã che PII")
+    BiRel(sys, idp, "SSO, đồng bộ")
+    BiRel(sys, mail, "Email 2 chiều")
+    BiRel(sys, chat, "ChatOps")
+    BiRel(sys, conn, "Tool")
+
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
 ```
 
+- **Quản trị:** Admin, Service Owner, KB Manager.
 - **Mô hình AI:** Cloud LLM, Local LLM và mô hình embedding.
 - **Ứng dụng doanh nghiệp:** Jira, ERP/DMS, HR, M365.
 - **Web Chat** là một phần của Web App, không phải hệ thống bên ngoài.
 
 ---
 
-## 3. C4 Level 2 — Container Diagram
+## 2. C4 Level 2 — Container Diagram
 
-Nguyên tắc phân vai: **AI Runtime đề xuất, Core API quyết định, Worker thực thi.**
+Nguyên tắc phân vai: **Agent Service đề xuất, Core API kiểm soát và ra lệnh, Worker chạy nền các lệnh đã được cho phép.**
+
+- **Thao tác trong hệ thống** (đổi trạng thái ticket, thêm ghi chú, phê duyệt): Core API xử lý trực tiếp, không cần Worker.
+- **Lệnh ra hệ thống ngoài** (cấp quyền AD, tạo issue Jira): Core API kiểm tra và ghi lệnh thành job trong cơ sở dữ liệu, Worker lấy job, gửi lệnh đi và thử lại khi lỗi. Worker không tự quyết định có được chạy lệnh hay không.
 
 ```mermaid
-flowchart TB
-    WEB["Web App"]
-    IN["Kênh tiếp nhận"]
-    API["Core API"]
-    AI["AI Runtime"]
-    WORKER["Worker"]
-    DB[("Cơ sở dữ liệu")]
-    QUEUE[("Hàng đợi & Cache")]
-    LLM["Mô hình AI"]
-    EXT["Hệ thống ngoài"]
+C4Container
+    title Level 2 - Container
 
-    WEB --> API
-    IN -->|"Webhook"| API
-    API <-->|"SSO"| EXT
-    AI -->|"Yêu cầu tool"| API
-    WORKER -->|"Khởi chạy, chạy tiếp"| AI
-    AI -->|"Đã che PII"| LLM
-    WORKER <-->|"Thực thi"| EXT
-    API --> DB
-    WORKER -->|"Qua module nghiệp vụ"| DB
-    AI -->|"Đọc KB, ghi trace & checkpoint"| DB
-    API <--> QUEUE
-    WORKER <--> QUEUE
-    AI -->|"Đọc Kill Switch"| QUEUE
+    Person(user, "Người dùng")
+    System_Ext(llm, "Mô hình AI")
 
-    classDef entry fill:#E8F1FD,stroke:#3B82F6,color:#111827
-    classDef core fill:#E7F6EC,stroke:#22A05A,color:#111827
-    classDef data fill:#FFF5DC,stroke:#D99A1C,color:#111827
-    classDef external fill:#F1F1F3,stroke:#8E8E93,color:#111827
+    System_Boundary(system, "Hệ thống Ticket & AI Agent") {
+        Container(web, "Web App")
+        Container(ai, "Agent Service")
+        Container(worker, "Worker (chạy nền)")
+        Container(api, "Core API")
+        ContainerDb(db, "Cơ sở dữ liệu")
+    }
 
-    class WEB,IN entry
-    class API,AI,WORKER core
-    class DB,QUEUE data
-    class LLM,EXT external
+    Boundary(external, "Hệ thống bên ngoài", "") {
+        System_Ext(inbound, "Kênh tiếp nhận")
+        System_Ext(idp, "AD / Entra ID")
+        System_Ext(ext, "Hệ thống ngoài")
+    }
+
+    Rel(user, web, "HTTPS")
+    Rel(web, api, "REST, SSE/WS")
+    Rel(ai, llm, "Đã che PII")
+    BiRel(ai, api, "Tool, KB, Kill Switch")
+    Rel(ai, db, "Trace, checkpoint")
+    Rel(worker, ai, "Khởi chạy")
+    Rel(api, db, "Đọc / ghi")
+    BiRel(worker, db, "Nhận job, ghi")
+    Rel(inbound, api, "Webhook")
+    BiRel(api, idp, "SSO")
+    BiRel(worker, ext, "Lệnh đã cho phép")
+
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
 
-| Container | Công nghệ / vị trí | Trách nhiệm |
+| Container | Vị trí / phạm vi | Trách nhiệm |
 |---|---|---|
-| **Web App** | `frontend/` — React 19, TypeScript, Mantine v9, TanStack Router/Query, Zustand | Portal, Web Chat, màn hình kỹ thuật viên, Agent Studio; gọi Core API qua REST + SSE/WS |
-| **Kênh tiếp nhận** | MS Teams, Monitoring | Gửi webhook vào Core API; API xác thực chữ ký rồi đẩy vào hàng đợi |
-| **Core API** | `backend/apps/api` | RBAC, cô lập đơn vị, State Machine, SLA/OLA, KB, phê duyệt, Tool Gateway, Kill Switch, Audit |
-| **AI Runtime** | `backend/apps/ai-runtime` | Hybrid Orchestrator, Topic Runner, RAG, LLM Gateway, Activity Trace |
-| **Worker** | `backend/apps/worker` | Quét SLA, leo thang, gán người, email, thông báo, đồng bộ KB, thực thi connector |
-| **Cơ sở dữ liệu** | PostgreSQL + pgvector | Dữ liệu nghiệp vụ theo đơn vị, chỉ mục full-text + vector, Audit Log append-only, outbox, phiên agent |
-| **Hàng đợi & Cache** | Redis | Phân phối job, presence lock, realtime pub-sub, cache Kill Switch |
+| **Web App** | `frontend/` | Portal, Web Chat, màn hình kỹ thuật viên, Agent Studio; gọi Core API qua REST + SSE/WS |
+| **Kênh tiếp nhận** | MS Teams, Monitoring | Gửi webhook vào Core API; API xác thực chữ ký rồi tạo job xử lý |
+| **Core API** | `backend/core` — Django | RBAC, cô lập đơn vị, State Machine, SLA/OLA, KB, phê duyệt, Tool Gateway, Kill Switch, Audit |
+| **Agent Service** | `backend/agent` — FastAPI | Run Manager, Hybrid Orchestrator, Topic Runner, RAG, LLM Gateway, Activity Trace |
+| **Worker** | `backend/core`, chung codebase với Core API | Quét SLA, leo thang, gán người, email, thông báo, đồng bộ KB, gửi lệnh đã được Core API cho phép ra hệ thống ngoài |
+| **Cơ sở dữ liệu** | Một database, hai schema | Schema `core`: dữ liệu nghiệp vụ theo đơn vị, chỉ mục full-text + vector, Audit Log append-only, bảng job, trạng thái Kill Switch, presence lock. Schema `agent`: phiên agent, checkpoint, trace |
 | **Mô hình AI** | Cloud LLM, Local LLM, embedding | Suy luận và tạo embedding, có fallback |
-| **Hệ thống ngoài** | AD/Entra ID, Email, MS Teams, Jira, ERP/DMS, HR, M365 | Đăng nhập, gửi/nhận email, gửi thông báo, đích của connector |
+| **AD / Entra ID** | SSO | Đăng nhập qua Core API; đồng bộ tổ chức và lệnh cấp quyền do Worker xử lý như các hệ thống ngoài khác |
+| **Hệ thống ngoài** | Email, MS Teams, Jira, ERP/DMS, HR, M365 | Gửi/nhận email, gửi thông báo, đích của connector |
 
-### Ranh giới bắt buộc
+Core API gọi Agent Service khi người dùng dùng Copilot, dừng phiên hoặc xem trace. Agent Service gọi Core API để dùng tool, tìm KB, kiểm tra Kill Switch và lấy cấu hình Agent đã Published.
 
-1. **AI Runtime không gọi thẳng hệ thống ngoài và không giữ khóa connector.** Mọi tool, kể cả tool chỉ đọc, đi qua Tool Gateway của Core API bằng AI Service Account.
-2. **AI Runtime không có quyền ghi bảng nghiệp vụ.** Quyền DB trực tiếp chỉ gồm đọc KB đã lọc quyền và ghi trace, checkpoint vào schema riêng.
-3. **Mọi thay đổi nghiệp vụ dùng chung module trong `backend/modules/`.** Worker gọi các module này để không bỏ qua State Machine, Pre-save Checks và Audit; không tự viết SQL cập nhật ticket.
-4. **LLM Gateway là lối ra duy nhất tới mô hình AI.** Việc che PII diễn ra ngay trước mỗi lần gọi, bao gồm cả nội dung lấy từ RAG và kết quả tool. Job tạo embedding của Worker cũng đi qua đây.
-5. **PostgreSQL là nguồn sự thật của job quan trọng (outbox), phiên agent và trạng thái Kill Switch.** Redis chỉ phân phối và cache; mất Redis không được làm mất job.
+Hệ thống không có hàng đợi hay cache riêng. Core API ghi job cùng transaction với dữ liệu nghiệp vụ, Worker lấy job trực tiếp từ cơ sở dữ liệu. Cập nhật realtime giữa các tiến trình Core API dùng cơ chế thông báo của cơ sở dữ liệu.
+
+Các ranh giới bắt buộc giữa những container này nằm ở [code-structure.md, mục 2](./code-structure.md#2-ranh-giới-bắt-buộc).
 
 ---
 
-## 4. C4 Level 3 — Component Diagrams
+## 3. C4 Level 3 — Component Diagrams
 
-### 4.1 Core API (`backend/apps/api`)
+### 3.1 Core API (`backend/core`)
+
+Mỗi module nghiệp vụ là một Django app trong `backend/core/apps/`.
 
 ```mermaid
-flowchart LR
-    GW["API Gateway & Auth"]
-    HOOK["Webhook Ingress"]
+C4Component
+    title Level 3 - Core API
 
-    subgraph Core["Module nghiệp vụ"]
-        IAM["IAM & Technician Profile"]
-        CAT["Catalog & Dynamic Form"]
-        TKT["Ticket & Workflow"]
-        ASSIGN["Assignment Engine"]
-        APPR["Approval Engine"]
-        SLA["SLA / OLA Engine"]
-        KB["Knowledge Base"]
-        GOV["AI Governance & Kill Switch"]
-        TOOLGW["Tool Gateway"]
-        AUDIT["Audit Log"]
-        RPT["Analytics & CSAT"]
-    end
+    ContainerDb_Ext(jobs, "Bảng job (Cơ sở dữ liệu)")
 
-    OUTBOX[("Outbox")]
+    Container_Boundary(coreapi, "Core API") {
+        Boundary(entry, "Đầu vào", "") {
+            Component(gw, "API Gateway & Auth")
+            Component(hook, "Webhook Ingress")
+        }
 
-    GW --> IAM & CAT & TKT & ASSIGN & APPR & SLA & KB & GOV & TOOLGW & RPT
-    HOOK --> OUTBOX
-    TKT --> CAT & ASSIGN & SLA & APPR
-    ASSIGN --> IAM
-    APPR --> IAM
-    TOOLGW --> IAM & GOV & APPR & TKT
-    TOOLGW --> OUTBOX
-    TKT & APPR & GOV & TOOLGW --> AUDIT
+        Boundary(core, "Module nghiệp vụ", "") {
+            Component(cat, "Catalog & Dynamic Form")
+            Component(tkt, "Ticket & Workflow")
+            Component(toolgw, "Tool Gateway")
+            Component(gov, "AI Governance & Kill Switch")
+            Component(sla, "SLA / OLA Engine")
+            Component(assign, "Assignment Engine")
+            Component(appr, "Approval Engine")
+            Component(audit, "Audit Log")
+            Component(kb, "Knowledge Base")
+            Component(iam, "IAM & Technician Profile")
+            Component(rpt, "Analytics & CSAT")
+        }
+    }
+
+    Rel(gw, tkt, "")
+    Rel(gw, toolgw, "")
+    Rel(hook, jobs, "")
+    Rel(tkt, cat, "")
+    Rel(tkt, sla, "")
+    Rel(tkt, assign, "")
+    Rel(tkt, appr, "")
+    Rel(toolgw, tkt, "")
+    Rel(toolgw, gov, "")
+    Rel(toolgw, appr, "")
+    Rel(toolgw, audit, "")
+    Rel(toolgw, iam, "")
+    Rel(toolgw, jobs, "")
+    Rel(assign, iam, "")
+    Rel(appr, iam, "")
+
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
 ```
+
+Sơ đồ chỉ vẽ các quan hệ chính. API Gateway định tuyến tới mọi module; Ticket, Approval và AI Governance cũng ghi Audit Log.
 
 | Module | Phạm vi chính |
 |---|---|
@@ -173,63 +179,128 @@ flowchart LR
 | **Assignment Engine** | Chấm điểm, dự phòng, trần tái phân công |
 | **Approval Engine** | Duyệt nối tiếp/song song, chặn tự duyệt; dùng chung cho ticket và tool |
 | **SLA / OLA Engine** | Lịch, múi giờ, tạm dừng và tính lại |
-| **Knowledge Base** | Vòng đời bài viết, quyền theo đối tượng |
-| **AI Governance & Kill Switch** | Kill Switch 3 cấp, ngân sách token, cấu hình rào chắn |
-| **Tool Gateway** | Kiểm tra quyền, rào chắn 3 mức, idempotency; chuyển lệnh ghi ticket cho module Ticket và lệnh ra ngoài cho outbox |
+| **Knowledge Base** | Vòng đời bài viết, quyền theo đối tượng, tìm kiếm full-text + vector đã lọc quyền |
+| **AI Governance & Kill Switch** | Kill Switch 3 cấp, ngân sách token, cấu hình rào chắn, cấu hình Agent 5 khối và phiên bản Draft/Published |
+| **Tool Gateway** | Kiểm tra quyền, rào chắn 3 mức, idempotency; chuyển lệnh ghi ticket cho module Ticket, truy vấn KB cho module Knowledge Base và tạo job cho lệnh ra ngoài |
 
-Assignment, SLA và các module khác là thư viện dùng chung: API gọi khi có thao tác của người dùng, Worker gọi khi chạy nền.
+Worker dùng chung các module này: API gọi khi có thao tác của người dùng, Worker gọi khi chạy nền.
 
-### 4.2 AI Runtime (`backend/apps/ai-runtime`)
+### 3.2 Agent Service (`backend/agent`)
 
 ```mermaid
-flowchart LR
-    IN["Trigger / Copilot / Test Pane"] --> RUN["Run Manager"]
-    RUN <--> ORCH["Hybrid Orchestrator"]
-    RUN <--> STATE[("Phiên agent & checkpoint")]
-    ORCH --> RAG["Permission-Filtered RAG"]
-    ORCH --> GATE["Kill Switch & Token Budget Gate"]
-    RAG -->|"Embedding truy vấn"| GATE
-    GATE --> LLMGW["LLM Gateway"]
-    GATE --> TOOLC["Tool Client"]
-    LLMGW --> LLM["Mô hình AI"]
-    TOOLC --> TOOLGW["Tool Gateway (Core API)"]
-    ORCH & RAG & LLMGW & TOOLC --> TRACE["Activity Trace Recorder"]
+C4Component
+    title Level 3 - Agent Service
+
+    Component_Ext(input, "Core API / Worker")
+
+    Container_Boundary(runtime, "Agent Service") {
+        Component(run, "Run Manager")
+        Component(orch, "Hybrid Orchestrator")
+        Component(rag, "RAG Retriever")
+        Component(state, "Checkpoint Store")
+        Component(gate, "Kill Switch & Budget Gate")
+        Component(trace, "Activity Trace Recorder")
+        Component(toolc, "Tool Client")
+        Component(llmgw, "LLM Gateway")
+    }
+
+    Boundary(outside, "Bên ngoài Agent Service", "") {
+        Component_Ext(toolgw, "Tool Gateway")
+        System_Ext(llm, "Mô hình AI")
+    }
+
+    Rel(input, run, "")
+    BiRel(run, orch, "")
+    BiRel(run, state, "")
+    Rel(orch, rag, "")
+    Rel(orch, gate, "")
+    Rel(rag, gate, "")
+    Rel(orch, trace, "")
+    Rel(gate, toolc, "")
+    Rel(gate, llmgw, "")
+    Rel(toolc, toolgw, "")
+    Rel(llmgw, llm, "")
+
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
 
+Sơ đồ chỉ vẽ các quan hệ chính. RAG, LLM Gateway và Tool Client cũng ghi vào Activity Trace Recorder.
+
+- **Đầu vào:** Worker khởi chạy phiên theo Trigger; Core API chuyển yêu cầu từ Copilot và Test Pane.
+- **RAG Retriever:** tạo embedding truy vấn qua LLM Gateway, rồi tìm KB bằng một tool chỉ đọc của Tool Gateway. Việc lọc quyền nằm hoàn toàn ở Core API.
 - **Run Manager:** lưu checkpoint khi phiên phải chờ phê duyệt, chờ người dùng hoặc chờ tool, rồi giải phóng tiến trình. Phiên được chạy tiếp từ checkpoint, có timeout và cho phép kỹ thuật viên dừng bất cứ lúc nào.
-- **Kill Switch & Token Budget Gate:** kiểm tra trước **mỗi** lần gọi LLM hoặc tool, không chỉ khi bắt đầu phiên. Không đọc được trạng thái thì chặn.
+- **Kill Switch & Token Budget Gate:** kiểm tra trước **mỗi** lần gọi LLM hoặc tool, không chỉ khi bắt đầu phiên. Trạng thái Kill Switch lấy từ Core API; không lấy được thì chặn.
 - **LLM Gateway:** đóng khung nội dung không tin cậy (ticket, email, đính kèm, RAG, kết quả tool), che PII, định tuyến và fallback Cloud ↔ Local. PII được thay bằng mã thay thế và chỉ khôi phục khi tạo tham số tool; mật khẩu và khóa bí mật bị xóa hẳn, không khôi phục.
 - **Test Pane:** chạy tool ở chế độ mô phỏng, không gây tác động lên hệ thống thật.
 
-### 4.3 Worker (`backend/apps/worker`)
+### 3.3 Worker (`backend/core`)
+
+Worker chạy cùng codebase Django với Core API nhưng là tiến trình riêng.
 
 ```mermaid
-flowchart LR
-    OUTBOX[("Outbox")] --> DISP["Job Dispatcher"]
-    CLOCK["Scheduler"] --> DISP
-    DISP --> SLAJOB["SLA & Escalation"]
-    DISP --> ASSIGNJOB["Auto-assign"]
-    DISP --> INGEST["Email & Webhook Ingestion"]
-    DISP --> NOTI["Notification & Throttle"]
-    DISP --> KBSYNC["KB Embedding Sync"]
-    DISP --> AGENT["Agent Run Trigger"]
-    DISP --> EXEC["Connector Executor"]
+C4Component
+    title Level 3 - Worker
 
-    SLAJOB & ASSIGNJOB & INGEST --> MOD["Module nghiệp vụ dùng chung"]
-    KBSYNC & AGENT --> AI["AI Runtime"]
-    INGEST & NOTI & EXEC <--> EXT["Hệ thống ngoài"]
+    Component_Ext(mod, "Module nghiệp vụ")
+    Container_Ext(ai, "Agent Service")
+
+    Container_Boundary(workerbox, "Worker") {
+        Boundary(internal, "Job nội bộ", "") {
+            Component(slajob, "SLA & Escalation")
+            Component(assignjob, "Auto-assign")
+            Component(kbsync, "KB Embedding Sync")
+            Component(agent, "Agent Run Trigger")
+        }
+
+        Boundary(dispatch, "Điều phối", "") {
+            Component(jobs, "Job Reader")
+            Component(disp, "Job Dispatcher")
+            Component(clock, "Scheduler")
+        }
+
+        Boundary(integration, "Job tích hợp", "") {
+            Component(ingest, "Email & Webhook Ingestion")
+            Component(noti, "Notification & Throttle")
+            Component(exec, "Connector Executor")
+        }
+    }
+
+    Boundary(outside, "Bên ngoài", "") {
+        System_Ext(ext, "Hệ thống ngoài")
+    }
+
+    Rel(jobs, disp, "")
+    Rel(clock, disp, "")
+    Rel(disp, slajob, "")
+    Rel(disp, assignjob, "")
+    Rel(disp, kbsync, "")
+    Rel(disp, agent, "")
+    Rel(disp, ingest, "")
+    Rel(disp, noti, "")
+    Rel(disp, exec, "")
+    Rel(slajob, mod, "")
+    Rel(assignjob, mod, "")
+    Rel(kbsync, ai, "")
+    Rel(agent, ai, "")
+    BiRel(ingest, ext, "")
+    Rel(noti, ext, "")
+    BiRel(exec, ext, "")
+
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
 ```
 
-**Connector Executor** là nơi duy nhất dùng khóa connector để thực thi tool. Trước khi chạy, nó kiểm tra lại Kill Switch và idempotency key. Nếu lệnh bị timeout mà chưa rõ kết quả, nó phải tra cứu trạng thái ở hệ thống đích trước khi thử lại.
+**Email & Webhook Ingestion** cũng ghi ticket qua module nghiệp vụ dùng chung, không ghi thẳng vào DB.
 
-### 4.4 Luồng gọi tool ra hệ thống ngoài
+**Connector Executor** là nơi duy nhất dùng khóa connector, và chỉ gửi những lệnh đã được Tool Gateway cho phép. Trước khi gửi, nó kiểm tra lại Kill Switch và idempotency key. Nếu lệnh bị timeout mà chưa rõ kết quả, nó phải tra cứu trạng thái ở hệ thống đích trước khi thử lại.
+
+### 3.4 Luồng gọi tool ra hệ thống ngoài
 
 ```mermaid
 sequenceDiagram
-    participant AI as AI Runtime
+    participant AI as Agent Service
     participant API as Tool Gateway
     participant USER as Approver
-    participant W as Worker
+    participant W as Worker (chạy nền)
     participant EXT as Hệ thống ngoài
 
     AI->>API: Yêu cầu tool + idempotency key
@@ -243,9 +314,9 @@ sequenceDiagram
             API->>USER: Tạo phê duyệt
             USER-->>API: Đồng ý
         end
-        API->>W: Ghi Audit và đưa lệnh vào outbox
+        API->>W: Ghi Audit và tạo job
         W->>W: Kiểm tra lại Kill Switch
-        W->>EXT: Thực thi
+        W->>EXT: Gửi lệnh đã cho phép
         EXT-->>W: Kết quả
         W->>AI: Chạy tiếp từ checkpoint
         AI->>AI: Xác minh kết quả
@@ -255,44 +326,3 @@ sequenceDiagram
 
 - Bị từ chối duyệt hoặc quá hạn: không thực thi, phiên agent chạy tiếp để bàn giao cho kỹ thuật viên.
 - Tool chỉ đọc cần phản hồi nhanh có thể chạy đồng bộ, nhưng vẫn qua Tool Gateway và Connector Executor.
-
----
-
-## 5. Định hướng Cấu trúc Mã nguồn (Code Structure)
-
-### 5.1 Frontend (`frontend/src/`)
-
-Tuân thủ kiến trúc feature-modular của [frontend/AGENTS.md](../frontend/AGENTS.md) (`src/feature/<ten-feature>/` chỉ export qua `index.ts`, trang nội bộ đặt dưới `src/routes/_dashboard/`). Các nhóm miền nghiệp vụ gợi ý:
-
-```text
-frontend/src/
-├── components/        # UI primitives dùng chung
-├── hooks/             # Shared hooks (auth, realtime, kill-switch...)
-├── lib/               # apiClient, queryClient, mock adapter (khi chưa có backend)
-├── stores/            # Global client state (Zustand)
-├── types/             # Shared domain types
-├── feature/
-│   ├── dashboard/     # Shell điều hướng (đã có sẵn)
-│   ├── tickets/       # Hàng đợi, xử lý sự cố/yêu cầu, Copilot, tiếp quản AI
-│   ├── agents/        # Agent Studio (5 khối cấu hình, Test Pane, Activity Trace)
-│   ├── approvals/     # Luồng phê duyệt & ủy quyền
-│   ├── kb/            # Kho tri thức & đóng gói từ ticket
-│   ├── portal/        # Cổng tự phục vụ cho người dùng cuối (có chế độ dự phòng khi tắt AI)
-│   ├── reports/       # KPI vận hành, hiệu quả AI & CSAT
-│   └── settings/      # Danh mục/form động, RBAC/hồ sơ technician, SLA, Kill Switch & Audit
-└── routes/            # TanStack Router (KHÔNG sửa tay routeTree.gen.ts)
-```
-
-### 5.2 Backend (`backend/`) — Gợi ý Modular Monolith + Worker
-
-```text
-backend/
-├── apps/
-│   ├── api/           # Core ITSM REST + Realtime server, Tool Gateway, Webhook Ingress
-│   ├── ai-runtime/    # Run Manager, Hybrid Orchestrator, Topic Runner, Tool Client, RAG, LLM Gateway
-│   └── worker/        # Durable scheduler (SLA, escalation, ingestion, notification, KB sync, connector executor)
-├── modules/           # iam, catalog, tickets, assignment, approvals, sla, kb, governance, tool-gateway, connectors, audit, analytics
-└── shared/            # DB migrations, outbox, event bus, error codes, idempotency
-```
-
-`ai-runtime` không import các module nghiệp vụ trong `modules/`; ranh giới này nên được ép bằng lint và quyền tài khoản DB riêng.
