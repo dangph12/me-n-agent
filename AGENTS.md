@@ -1,4 +1,5 @@
 - LUÔN đọc `PRODUCT.md` để nắm bối cảnh sản phẩm tổng thể trước khi thiết kế hoặc phát triển tính năng mới
+- Trước khi thiết kế hoặc phát triển tính năng mới, đọc `docs/functional-requirement.md` và `docs/c4-architecture.md` để nắm yêu cầu chức năng và định hướng kiến trúc **Agent-Centric Phased** (tự chủ AI Orchestrator, mô hình Agent 5 khối, tách bạch LLM với luật cứng); tự do đề xuất giải pháp UI/UX sáng tạo trong khuôn khổ `PRODUCT.md` và `frontend/AGENTS.md`
 - Khi làm việc với bất kỳ file nào trong `frontend/`, LUÔN đọc và tuân thủ đầy đủ `frontend/AGENTS.md` (khi có `backend/AGENTS.md` thì áp dụng tương tự cho `backend/`)
 - Khi thiết kế, review, audit hoặc trau chuốt giao diện, đọc và làm theo skill `impeccable` tại `.agents/skills/impeccable/SKILL.md` (hoặc `.claude/skills/impeccable/SKILL.md`)
 - KHÔNG BAO GIỜ giải quyết merge conflict bằng tay trong `frontend/src/routeTree.gen.ts`; khi hai nhánh cùng thêm route gây conflict, hãy chạy `pnpm dev` hoặc `pnpm build` trong `frontend/` để TanStack Router tự sinh lại file này
