@@ -1,5 +1,7 @@
 - LUÔN đọc `PRODUCT.md` để nắm bối cảnh sản phẩm tổng thể trước khi thiết kế hoặc phát triển tính năng mới
+- LUÔN đọc và tuân thủ quy chuẩn kiến trúc SOLID, Clean Code và 10 Design Patterns tại `.agents/rules/clean-architecture-solid-patterns.md`
+- LUÔN tuân thủ quy chuẩn Testing, Bảo mật Đa Agent, Thuật ngữ tiếng Việt và Hợp đồng API tại `.agents/rules/testing-security-domain-standards.md`
 - Khi làm việc với bất kỳ file nào trong `frontend/`, LUÔN đọc và tuân thủ đầy đủ `frontend/AGENTS.md` (khi có `backend/AGENTS.md` thì áp dụng tương tự cho `backend/`)
-- Khi thiết kế, review, audit hoặc trau chuốt giao diện, đọc và làm theo skill `impeccable` tại `.agents/skills/impeccable/SKILL.md` (hoặc `.claude/skills/impeccable/SKILL.md`)
+- Khi thiết kế và dựng giao diện mới, đọc và làm theo skill `design-taste-frontend` tại `.agents/skills/design-taste-frontend/SKILL.md` (hoặc `.claude/skills/design-taste-frontend/SKILL.md`) để định hướng bố cục, phân cấp thị giác và chống AI-slop trên Mantine v9 + CSS Modules; khi review, audit, polish hoặc harden giao diện đã có, dùng skill `impeccable` tại `.agents/skills/impeccable/SKILL.md` (hoặc `.claude/skills/impeccable/SKILL.md`)
 - KHÔNG BAO GIỜ giải quyết merge conflict bằng tay trong `frontend/src/routeTree.gen.ts`; khi hai nhánh cùng thêm route gây conflict, hãy chạy `pnpm dev` hoặc `pnpm build` trong `frontend/` để TanStack Router tự sinh lại file này
 - KHÔNG dùng git symlink trong repo để đảm bảo tương thích đồng nhất giữa thành viên dùng Windows và macOS

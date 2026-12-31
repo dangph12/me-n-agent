@@ -27,3 +27,7 @@ pre-push:
     - name: frontend-lint-type-aware
       root: frontend/
       run: pnpm lint
+
+    - name: frontend-test
+      root: frontend/
+      run: pnpm test
