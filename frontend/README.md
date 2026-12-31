@@ -1,38 +1,40 @@
-# Frontend — Hệ thống Ticket
+# Frontend: ManageEngine & Agent Workflow
 
 Ứng dụng giao diện quản lý và xử lý ticket kết hợp agent.
+
+Bản hiện tại là demo trên dữ liệu giả lập, không cần backend hay API key:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+| Lệnh                               | Việc làm                  |
+| ---------------------------------- | ------------------------- |
+| `pnpm test`                        | Chạy test                 |
+| `pnpm lint` và `pnpm format:check` | Kiểm tra mã               |
+| `pnpm build`                       | Kiểm tra kiểu và đóng gói |
+
+Tài liệu: [cấu trúc mã nguồn](../docs/CODE_STRUCTURE.md), [kiến trúc](../docs/ARCHITECTURE.md), [Mock API](../docs/MOCK_API.md), [Agent và Workflow](../docs/AGENT_WORKFLOW.md), [hướng dẫn phát triển](../docs/DEVELOPMENT_GUIDE.md).
 
 ## Cấu trúc thư mục (`src/` theo hướng Feature Modular)
 
 ```text
 src/
 ├── feature/                  # Các module nghiệp vụ độc lập
-│   └── dashboard/            # Khung điều hướng chính
-│       ├── components/
-│       │   ├── AppHeader.tsx
-│       │   ├── DashboardShell.module.css
-│       │   ├── DashboardShell.tsx
-│       │   └── LeftSidebar.tsx
-│       └── index.ts          # Public API của feature
+│   ├── dashboard/            # Khung điều hướng, tìm kiếm chung, thông báo
+│   ├── tickets/              # Danh sách, chi tiết và form ticket
+│   ├── agents/               # Agent và lượt chạy
+│   ├── workflows/            # Workflow Designer
+│   ├── reports/              # Tổng quan và Báo cáo
+│   └── settings/             # Giao diện và dữ liệu demo
 ├── components/               # UI components dùng chung giữa nhiều feature
-│   └── NotFoundView.tsx
 ├── hooks/                    # Custom hooks dùng chung toàn ứng dụng
-├── lib/                      # Hạ tầng dùng chung
-│   ├── apiClient.ts
-│   └── queryClient.ts
+├── lib/                      # Hạ tầng và luật nghiệp vụ dùng chung
 ├── types/                    # Kiểu dữ liệu / domain contracts dùng chung
+├── mocks/                    # API giả lập, chỉ tải khi mock đang bật
 ├── routes/                   # Khai báo route của TanStack Router
-│   ├── __root.tsx
-│   ├── -ApiErrorView.tsx
-│   ├── _dashboard.tsx        # Layout route bọc DashboardShell (<Outlet />)
-│   └── _dashboard/
-│       ├── assigned.tsx
-│       ├── index.tsx
-│       ├── reports.tsx
-│       ├── resolved.tsx
-│       ├── settings.tsx
-│       └── tickets.tsx
-├── assets/                   # Tài nguyên tĩnh (ảnh, SVG, font)
+├── test/                     # Cấu hình và tiện ích cho test
 ├── index.css                 # Chỉ chứa biến CSS toàn cục (:root) và reset cơ bản
 ├── main.tsx                  # Entry point
 ├── router.tsx                # Khởi tạo TanStack Router

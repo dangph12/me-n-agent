@@ -17,7 +17,8 @@ Khai báo trong `frontend/.env`.
 
 | Biến | Bắt buộc | Ý nghĩa |
 |---|---|---|
-| `VITE_API_URL` | Không | Địa chỉ backend. Khi không khai báo, ứng dụng dùng `http://localhost:3001`. Không để giá trị rỗng, vì chuỗi rỗng không kích hoạt địa chỉ mặc định |
+| `VITE_API_URL` | Không | Địa chỉ backend. Khi không khai báo, ứng dụng dùng `http://localhost:3001`. Khi tắt Mock API thì không để giá trị rỗng, vì chuỗi rỗng không kích hoạt địa chỉ mặc định |
+| `VITE_USE_MOCK_API` | Không | Bật API giả lập trong trình duyệt. Chỉ tắt khi giá trị là `false`, xem [docs/MOCK_API.md](docs/MOCK_API.md) |
 
 ## Cài đặt và chạy
 
@@ -61,6 +62,7 @@ Cột "Đã khoá" là phiên bản được cài theo `pnpm-lock.yaml`.
 | `ky` | `^2.3.0` | 2.3.0 | Gọi HTTP |
 | `zustand` | `^5.1.1` | 5.1.1 | Quản lý trạng thái phía client |
 | `recharts` | `^3.11.3` | 3.11.3 | Nền tảng của `@mantine/charts` |
+| `@xyflow/react` | `^12.0.0` | 12.12.1 | Sơ đồ kéo thả của Workflow Designer |
 | `dayjs` | `^1.11.23` | 1.11.23 | Xử lý ngày giờ |
 
 ### Khi phát triển (`devDependencies`)
@@ -77,6 +79,11 @@ Cột "Đã khoá" là phiên bản được cài theo `pnpm-lock.yaml`.
 | `babel-plugin-react-compiler` | `^1.0.0` | 1.0.0 | React Compiler |
 | `oxlint` | `^1.98.0` | 1.99.0 | Lint |
 | `oxfmt` | `^0.84.0` | 0.84.0 | Định dạng mã |
+| `vitest` | `^5.1.2` | 5.1.2 | Chạy test |
+| `jsdom` | `^31.3.0` | 31.3.0 | Môi trường trình duyệt cho test |
+| `@testing-library/react` | `^16.3.3` | 16.3.3 | Kiểm thử component |
+| `@testing-library/user-event` | `^14.6.15` | 14.6.15 | Mô phỏng thao tác người dùng |
+| `@testing-library/jest-dom` | `^8.0.0` | 8.0.0 | Phép so sánh cho DOM |
 | `lefthook` | `^2.3.3` | 2.3.3 | Quản lý Git hook |
 | `postcss` | `^8.5.35` | 8.5.35 | Xử lý CSS |
 | `postcss-preset-mantine` | `^1.18.0` | 1.18.0 | Cấu hình PostCSS cho Mantine |

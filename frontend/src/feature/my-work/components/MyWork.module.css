@@ -1,0 +1,79 @@
+.list {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  & > :empty {
+    display: none;
+  }
+}
+
+.main {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  padding: 14px 16px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+/* Wide enough to line the badges up in columns; empty cells then hold their column open. */
+@container (min-width: 860px) {
+  .row {
+    display: grid;
+    justify-items: start;
+
+    & > :empty {
+      display: block;
+    }
+  }
+
+  .ticketRow {
+    grid-template-columns: minmax(0, 1fr) 120px 150px 140px 165px 96px;
+  }
+
+  .issueRow {
+    grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1.2fr) 96px;
+  }
+}

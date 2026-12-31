@@ -1,0 +1,63 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding-inline: 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+
+  & svg {
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+
+  &[data-tone="strong"] {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+
+    & svg {
+      color: inherit;
+    }
+  }
+
+  &[data-tone="muted"] {
+    background-color: var(--muted);
+    border-color: transparent;
+  }
+
+  &[data-tone="success"] {
+    border-color: color-mix(in srgb, var(--success) 40%, var(--card));
+    background-color: color-mix(in srgb, var(--success) 10%, var(--card));
+
+    & svg {
+      color: var(--success);
+    }
+  }
+
+  &[data-tone="danger"] {
+    border-color: color-mix(in srgb, var(--destructive) 40%, var(--card));
+    background-color: color-mix(in srgb, var(--destructive) 9%, var(--card));
+
+    & svg {
+      color: var(--destructive);
+    }
+  }
+
+  &[data-tone="critical"] {
+    border-color: var(--critical);
+    background-color: var(--critical);
+    color: #ffffff;
+
+    & svg {
+      color: inherit;
+    }
+  }
+}

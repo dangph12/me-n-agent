@@ -1,9 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_dashboard/tickets")({
-  component: TicketsRoute,
+  component: Outlet,
+  staticData: { breadcrumb: "Ticket" },
 });
-
-function TicketsRoute() {
-  return null;
-}

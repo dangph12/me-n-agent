@@ -2,93 +2,95 @@ import { Tooltip } from "@mantine/core";
 import {
   IconChartBar,
   IconCircleCheck,
-  IconInbox,
-  IconLayoutSidebarLeftCollapse,
-  IconLayoutSidebarLeftExpand,
+  type Icon,
+  IconLayoutDashboard,
+  IconRobot,
   IconSettings,
   IconTicket,
   IconUserCheck,
 } from "@tabler/icons-react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import type { ComponentType } from "react";
+
+import { referenceQueries } from "@/lib/referenceQueries";
+
+import { AccountMenu } from "./HeaderMenus";
 
 import classes from "./DashboardShell.module.css";
 
 interface SidebarNavItem {
-  to: "/" | "/tickets" | "/assigned" | "/resolved" | "/reports" | "/settings";
+  to: "/" | "/tickets" | "/assigned" | "/resolved" | "/agents" | "/reports" | "/settings";
   label: string;
   exact?: boolean;
-  icon: ComponentType<{ size?: number | string; stroke?: number | string }>;
+  icon: Icon;
 }
 
 const NAV_ITEMS: SidebarNavItem[] = [
-  { to: "/", label: "Hộp thư đến", exact: true, icon: IconInbox },
+  { to: "/", label: "Tổng quan", exact: true, icon: IconLayoutDashboard },
   { to: "/tickets", label: "Tất cả ticket", icon: IconTicket },
-  { to: "/assigned", label: "Được giao cho tôi", icon: IconUserCheck },
+  { to: "/assigned", label: "Việc của tôi", icon: IconUserCheck },
   { to: "/resolved", label: "Đã xử lý", icon: IconCircleCheck },
+  { to: "/agents", label: "AI Agent", icon: IconRobot },
   { to: "/reports", label: "Báo cáo", icon: IconChartBar },
   { to: "/settings", label: "Cài đặt", icon: IconSettings },
 ];
 
 interface LeftSidebarProps {
   collapsed: boolean;
-  onToggleCollapse: () => void;
+  /** Called after a link is followed, so a drawer can close itself. */
+  onNavigate?: () => void;
 }
 
-export function LeftSidebar({ collapsed, onToggleCollapse }: LeftSidebarProps) {
+export function LeftSidebar({ collapsed, onNavigate }: LeftSidebarProps) {
+  const me = useQuery(referenceQueries.me());
+
   return (
     <aside
       className={collapsed ? `${classes.sidebar} ${classes.collapsed}` : classes.sidebar}
       aria-label="Điều hướng chính"
     >
-      <div className={classes.sidebarHeader}>
-        <Tooltip
-          label={collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"}
-          position="right"
-          offset={10}
-        >
-          <button
-            type="button"
-            className={classes.sidebarToggle}
-            onClick={onToggleCollapse}
-            aria-label={collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"}
-            aria-expanded={!collapsed}
-          >
-            {collapsed ? (
-              <IconLayoutSidebarLeftExpand size={22} stroke={1.85} />
-            ) : (
-              <IconLayoutSidebarLeftCollapse size={22} stroke={1.85} />
-            )}
-          </button>
-        </Tooltip>
-      </div>
+      <Link to="/" className={classes.brand} onClick={onNavigate} aria-label="Về trang tổng quan">
+        <span className={classes.brandMark} aria-hidden="true">
+          <IconTicket size={18} stroke={1.9} />
+        </span>
+        {!collapsed && (
+          <span className={classes.brandName}>
+            ManageEngine
+            <br />& Agent Workflow
+          </span>
+        )}
+      </Link>
 
       <nav className={classes.nav}>
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const link = (
+        {NAV_ITEMS.map(({ to, label, exact, icon: NavIcon }) => (
+          <Tooltip key={to} label={label} position="right" offset={10} disabled={!collapsed}>
             <Link
-              key={item.to}
-              to={item.to}
-              activeOptions={{ exact: Boolean(item.exact) }}
+              to={to}
+              activeOptions={{ exact: Boolean(exact), includeSearch: false }}
               className={classes.navBtn}
               activeProps={{ className: classes.active }}
-              aria-label={collapsed ? item.label : undefined}
+              aria-label={collapsed ? label : undefined}
+              onClick={onNavigate}
             >
-              <Icon size={22} stroke={1.85} />
-              {!collapsed && <span className={classes.navLabel}>{item.label}</span>}
+              <NavIcon size={20} stroke={1.85} />
+              {!collapsed && <span className={classes.navLabel}>{label}</span>}
             </Link>
-          );
-
-          return collapsed ? (
-            <Tooltip key={item.to} label={item.label} position="right" offset={10}>
-              {link}
-            </Tooltip>
-          ) : (
-            link
-          );
-        })}
+          </Tooltip>
+        ))}
       </nav>
+
+      {me.data && !collapsed && (
+        <div className={classes.account}>
+          <div className={classes.accountText}>
+            <span className={classes.accountName}>{me.data.name}</span>
+            <span className={classes.accountRole}>
+              Kỹ thuật viên {me.data.level}, {me.data.openTickets} ticket đang mở
+            </span>
+          </div>
+          {/* The header has no room for this menu on phones, where the sidebar is a drawer. */}
+          {onNavigate && <AccountMenu onNavigate={onNavigate} />}
+        </div>
+      )}
     </aside>
   );
 }
