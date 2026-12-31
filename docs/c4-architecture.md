@@ -83,7 +83,7 @@ C4Container
 
     Rel(user, web, "HTTPS")
     Rel(web, api, "REST, SSE/WS")
-    Rel(ai, llm, "Đã che PII")
+    BiRel(ai, llm, "Đã che PII")
     BiRel(ai, api, "Tool, KB, Kill Switch")
     Rel(ai, db, "Trace, checkpoint")
     Rel(worker, ai, "Khởi chạy")
